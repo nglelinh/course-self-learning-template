@@ -9,7 +9,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-The site will be available at `http://127.0.0.1:4000/your-repo-name/`
+Use `bundle exec jekyll serve --port 4002`; the site is then at `http://127.0.0.1:4002/your-repo-name/` (ports 4000/4001 are kept free).
 
 > **Note**: Replace `your-repo-name` with your actual repository name from `_config.yml`
 

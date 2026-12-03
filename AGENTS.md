@@ -2,182 +2,98 @@
 
 ## Project
 
-Jekyll 4.3 multilingual course template (English/Vietnamese). Built on the Lanyon theme, deployed to GitHub Pages via GitHub Actions. Uses custom Jekyll plugins for language switching and URL redirects.
+Jekyll 4.3 bilingual (Vietnamese/English) course site built from `course-self-learning-template`.
+Textbook-style layout ported from the Discrete Mathematics course: chapter/lesson headers, automatic section
+numbering, definition/theorem/lemma/proof blocks, collapsible chapter menu ordered by `order`, "Minh hoạ"
+interactives in iframes, vertical Manim reels. Deployed to GitHub Pages by GitHub Actions.
+
+The course plan, if any, is in `PLAN.md`. Read it before writing lessons.
 
 ## Commands
 
 ```bash
-bundle install                              # Install Ruby dependencies (Jekyll ~> 4.3.0)
-bundle exec jekyll serve                    # Local dev at http://127.0.0.1:4000/{baseurl}/
-bundle exec jekyll build                    # Production build
-```
-
-Docker alternative:
-
-```bash
-docker-compose up                           # Jekyll 4.2 on port 4000
+bundle install
+bundle exec jekyll build -d /tmp/<repo>-site     # build check
+bundle exec jekyll serve --port 4002             # preview; never use ports 4000/4001
 ```
 
 After changing `_config.yml`, restart Jekyll.
 
-## Repository Layout
+## Layout
 
 ```
-.
-├── _config.yml                 # Site config, translations, author
-├── _includes/                  # head.html, sidebar.html
-├── _layouts/                   # default.html, page.html, post.html
-├── _plugins/                   # Custom Jekyll plugins (see below)
-├── contents/
-│   ├── en/chapterXX/
-│   │   ├── index.html          # Chapter landing page
-│   │   └── _posts/             # Lecture markdown files
-│   └── vi/chapterXX/           # Mirror structure for Vietnamese
-├── home/_posts/                # Home page sections
-├── contribution/_posts/        # Contributor docs
-├── reference/_posts/           # Reference materials
-├── public/                     # CSS, JS, logos (served at /public/)
-├── img/chapter_img/            # Lecture images (create as needed)
-├── index.html                  # Home page (renders home/_posts by order)
-├── Gemfile                     # jekyll, jekyll-feed, jekyll-paginate, webrick
-└── .github/workflows/jekyll.yml
+_config.yml                    title, baseurl, repository, UI strings t.vi / t.en
+_data/course_parts.yml         optional: group chapters into parts in the sidebar
+_includes/head.html            CSS, MathJax (config in public/js/mathjax-config.js)
+_includes/sidebar.html         chapter menu; sidebar-chapter.html renders one chapter + its lessons
+_includes/reel.html            {% include reel.html src="x.mp4" caption="..." %}
+_includes/interactive-frame.html  {% include interactive-frame.html path="interactives/chapterCC/x.html" title="..." %}
+_layouts/page.html             chapter landing page: header, summary, body, generated lesson list
+_layouts/post.html             lesson: "Chương N" header, N.L title, section numbering, prev/next, back link
+contents/{vi,en}/chapterCC/    index.html + _posts/YYYY-MM-DD-CC_LL_Name.md
+interactives/chapterCC/        self-contained HTML interactives (Minh hoạ)
+public/videos/reels/           compressed reel mp4 files (committed)
+manim/reels/                   reel sources, common.py, fx_glow.py, vo/ voice-over pipeline (excluded from the site)
 ```
 
-## Configuration
+## Lessons
 
-Edit `_config.yml` before first use:
-
-- `title`, `description`, `url`, `baseurl`, `imgurl` — site identity and asset paths
-- `languages` / `default_lang` — `["en", "vi"]`, default `"en"`
-- `t.en.*` / `t.vi.*` — UI translation strings (`home`, `chapters`, `required`, `optional`, `switch_language`, etc.)
-- `author.name` / `author.email` — instructor contact
-
-Also update:
-
-- `_layouts/default.html` line 24 — GitHub repo link (`your-username/your-repo-name`)
-- `AUTHORS.md` — instructor bio
-
-## Content Structure
-
-### Lecture posts
-
-Path: `contents/{lang}/chapterXX/_posts/YYYY-MM-DD-title.md`
-
-Required front matter:
+Front matter:
 
 ```yaml
 ---
 layout: post
-title: "Lesson Title"
-chapter: 'XX'           # Two-digit chapter number as string
-order: N                # Integer ordering within chapter (drives prev/next nav)
-owner: Author Name
-lang: en                # 'en' or 'vi'
+title: "Tên bài"
+chapter: 'CC'          # two digits
+order: LL              # order inside the chapter: menu, chapter TOC, prev/next
+lang: vi               # or en
 categories:
-- chapterXX             # Must match chapter directory name
-lesson_type: required   # 'required' or 'optional' (shows badge in sidebar)
+- chapterCC
+lesson_type: required  # or optional
+excerpt: "One sentence for the chapter TOC."
 ---
 ```
 
-Language switching matches posts by `chapter` + `order` across `en`/`vi`. Keep these aligned when adding bilingual content.
+- The vi and en versions of a lesson share `chapter` and `order`; the language switch matches on them.
+- Chapter pages: `contents/{lang}/chapterCC/index.html` with `layout: page`, `lang`, `title`, `chapter: "CC"`, optional `summary`.
+- Structure of a lesson: objectives, short motivation, key ideas, definitions/theorems/proofs, worked examples with
+  checked numbers, Minh hoạ, short video (if any), exercises with answers in `<details>`, summary.
+- See `contents/vi/chapter00/_posts/` for a lesson that uses every block.
 
-### Chapter landing pages
+## Conventions
 
-Each chapter needs `contents/{lang}/chapterXX/index.html`:
+- **Language**: natural, direct Vietnamese with correct mathematical terms. No flowery or promotional wording.
+- **Math**: `$...$` inline, `$$...$$` display (MathJax 3, `processEscapes`, write `\$` for a dollar sign).
+  In markdown tables avoid a bare `|`; use `\lvert`, `\rvert`, `\mid`.
+- **Blocks**: `<div class="textbook-definition|textbook-theorem|textbook-lemma|textbook-proof" markdown="1">`,
+  first line a bold label (`**Định nghĩa 2 (Tên).**`). Corollary/proposition use `textbook-theorem`.
+  Proofs end with ∎ automatically; add `textbook-proof-marked` if the text already has one.
+  Also: `textbook-objectives`, `textbook-example`, `textbook-equation` (+ `<span class="textbook-equation-number">`),
+  `content-box insight-box|warning-box|summary-box|note-box textbook-block`.
+- **Numbering**: `##` → 1., `###` → 1.1, `####` → 1.1.1, without the lesson prefix. Do not type numbers in headings.
+- **Interactives** are called "Minh hoạ" (not "Explainer"). Self-contained HTML under `interactives/chapterCC/`;
+  no `polyfill.io` or other unneeded third-party loaders.
+- **Reels** (`manim/reels/README.md`): about 3 minutes, simulation/animation first, formulas only briefly at the end;
+  glow-pen style from `fx_glow.py`; `Text` only (no MathTex: the render Mac has no LaTeX/dvisvgm);
+  ship silent first, narration in `vo_scripts_<name>.py` (6–10 segments with timestamps);
+  render only on the course author's Mac; the bloom filter must start with `format=gbrp,`.
+- **Voice-over**: ElevenLabs while credits last, then Gemini TTS. The Gemini key lives in
+  `~/.config/gemini/tts.env` on the render machine: never print it, never commit it.
 
-```yaml
----
-layout: page
-lang: en
-title: "Chapter Title"
-chapter: "XX"
-owner: "Author Name"
----
-```
+## Safety
 
-Sidebar lists pages with `layout: page` and a `chapter` field, sorted by `chapter`.
+- Never commit student data (grades, attendance, student codes, class lists). Keep it in `2026/`-style year
+  folders or `private/` (gitignored, excluded from Jekyll).
+- Never commit `media/` or `manim/**/media/` (raw recordings and render output).
+- Commit only the files of the change you made. `git pull --rebase --autostash` before push. Never force-push.
+- Student project repos are read-only (pull only).
 
-### Home page
+## Plugins
 
-`index.html` renders posts from `home/_posts/` where `categories` includes `home`, sorted by `order`:
+| Plugin | Purpose |
+|---|---|
+| `multilang.rb` | `{% t key %}` UI string for the page language; `{% language_switch %}`; `{% lang en %}` |
+| `multilang_post_url.rb` | `{% multilang_post_url contents/chapterXX/post-name %}` |
+| `redirect_generator.rb` | redirects legacy `/contents/chapterXX/...` URLs to `/contents/en/...` |
 
-| File | Purpose |
-|------|---------|
-| `21-01-20-introduction.md` | Course intro |
-| `21-01-20-contents.md` | Course outline |
-| `21-02-03-makers.md` | Instructor info |
-| `21-05-20-author-details.md` | Author details |
-| `21-01-27-link_to_how_to_contribute.md` | Contribution link |
-
-Home posts use `chapter: home` and an `order` field.
-
-### Adding a new chapter
-
-1. Create `contents/en/chapterXX/` and `contents/vi/chapterXX/` with `_posts/` subdirs
-2. Add `index.html` in each language directory
-3. Add lecture posts with matching `chapter`, `order`, and `categories`
-4. Posts auto-appear in sidebar via chapter index and in prev/next navigation via `order`
-
-## Math and LaTeX
-
-MathJax 3 is loaded in `_includes/head.html`. Use `$$...$$` for both inline and display math (not single `$`):
-
-```markdown
-Inline: $$f(x) = x^2$$
-
-Display block:
-$$
-\nabla f(x) = 0
-$$
-```
-
-## Custom Plugins
-
-Located in `_plugins/`:
-
-| Plugin | Tags / behavior |
-|--------|-----------------|
-| `multilang.rb` | `{% t key %}` — translate UI string; `{% language_switch %}` — lang toggle link; `{% lang en %}` — active class |
-| `multilang_post_url.rb` | `{% multilang_post_url contents/chapterXX/post-name %}` — resolve post URL in current language |
-| `redirect_generator.rb` | Generates redirect pages from legacy `/contents/chapterXX/` URLs to `/contents/en/chapterXX/` |
-
-## URL Structure
-
-- English chapters: `/contents/en/chapter00/`
-- Vietnamese chapters: `/contents/vi/chapter00/`
-- All URLs are prefixed with `baseurl` on GitHub Pages
-
-## Images
-
-Place images in `img/chapter_img/` and reference in markdown:
-
-```markdown
-![Alt text]({{ site.imgurl }}/chapter_img/image.png)
-```
-
-## Styling and Assets
-
-- CSS: `public/css/` (`lanyon.css`, `poole.css`, `syntax.css`, `github-markdown.css`, `multilang.css`, `content-boxes.css`)
-- JS: `public/js/script.js`, `public/js/multilang.js`
-- Logos: `public/logo.png`, `public/convex-logo-144x144.png`
-
-## Deployment
-
-Push to `main`. GitHub Actions (`.github/workflows/jekyll.yml`) builds with Ruby 3.1 and deploys via `actions/deploy-pages`.
-
-Repository settings: **Settings > Pages > Source: GitHub Actions**.
-
-See `DEPLOYMENT.md` for details. Custom plugins require Actions-based deploy (not default GitHub Pages Jekyll build).
-
-## Lecture Writing Guidelines
-
-See `.cursor/rules/` when authoring course content:
-
-- `lecture-notes-rule.mdc` — Lecture structure, prose style, 1500–3000 words per lecture, objectives/prerequisites/examples/exercises format
-- `math-formula-rule.mdc` — LaTeX conventions; always use `$$` delimiters
-
-## Related Docs
-
-- `SETUP.md` — First-time setup checklist
-- `CONTRIBUTING.md` — Contribution workflow and content format
-- `README.md` — Feature overview (some sections reference plugins not present in repo, e.g. `search_generator.rb`)
+Custom plugins need the Actions-based deploy (`.github/workflows/jekyll.yml`), not the built-in Pages build.

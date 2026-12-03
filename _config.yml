@@ -1,42 +1,66 @@
+# ─────────────────────────────────────────────────────────────────────
+# New course? Change the lines marked CHANGE ME (see README.md checklist).
+# ─────────────────────────────────────────────────────────────────────
+
 # Setup
-title:               "Your Course Title"
-description:         'Your Course Description'
-url:                 https://your-username.github.io
-baseurl:             '/your-repo-name'
-imgurl:              https://your-username.github.io/your-repo-name/img
+title:               "Your Course Title"                      # CHANGE ME
+description:         'Your Course Description'                # CHANGE ME
+url:                 https://nglelinh.github.io               # CHANGE ME if the repo is not under nglelinh
+baseurl:             '/your-repo-name'                        # CHANGE ME: '/<repo-name>'
+imgurl:              https://nglelinh.github.io/your-repo-name/img   # CHANGE ME
+repository:          nglelinh/your-repo-name                  # CHANGE ME: GitHub "owner/repo" (header link)
 paginate:            5
 permalink:           pretty
 
-# Multi-language support
+# Multi-language support (vi/en). Lessons in contents/vi/... and contents/en/...
 languages:           ["en", "vi"]
 default_lang:        "en"
 exclude_from_localization: ["javascript", "images", "css", "public"]
 parallel_localization: true
 
-# Language-specific configurations
+# UI strings. `{% t key %}` picks the string for the page's `lang`.
 t:
   en:
-    title: "Your Course Title"
-    description: "Your Course Description"
+    title: "Your Course Title"                                 # CHANGE ME
+    description: "Your Course Description"                     # CHANGE ME
     home: "Home"
     chapters: "Chapters"
     language: "Language"
     switch_language: "Switch to Vietnamese"
     required: "Required"
     optional: "Optional"
+    show_lessons: "Show lessons"
+    chapter_label: "Chapter"
+    chapter_contents: "In this chapter"
+    chapter_empty: "Lessons for this chapter are being written."
+    previous_lesson: "Previous lesson"
+    next_lesson: "Next lesson"
+    back_to_chapter: "Back to Chapter Home"
+    content_updating: "Content is being updated..."
+    open_interactive: "Open the interactive in a new window"
   vi:
-    title: "Tiêu đề Khóa học của bạn"
-    description: "Mô tả khóa học của bạn"
+    title: "Tên khoá học"                                      # CHANGE ME
+    description: "Mô tả khoá học"                              # CHANGE ME
     home: "Trang chủ"
     chapters: "Các chương"
     language: "Ngôn ngữ"
     switch_language: "Chuyển sang tiếng Anh"
     required: "Bắt buộc"
     optional: "Tùy chọn"
+    show_lessons: "Xem bài học"
+    chapter_label: "Chương"
+    chapter_contents: "Nội dung chương"
+    chapter_empty: "Bài học của chương này đang được biên soạn."
+    previous_lesson: "Bài trước"
+    next_lesson: "Bài tiếp theo"
+    back_to_chapter: "Quay lại đầu chương"
+    content_updating: "Nội dung đang được cập nhật..."
+    open_interactive: "Mở minh hoạ ở cửa sổ riêng"
+
 # About/contact
 author:
-  name:              Your Name
-  email:             your.email@example.com
+  name:              Nguyen Le Linh
+  email:             nglelinh@gmail.com
 
 # Gems
 plugins:
@@ -55,5 +79,24 @@ collections:
 version:             0.0.1
 markdown: kramdown
 
-# Analytics
+# Analytics (empty = off)
 google_analytics_id: ""
+
+# Not part of the site. Private data (grades, attendance, student codes) never goes in the repo at all:
+# keep it in a gitignored folder such as 2026/ or private/.
+exclude:
+  - manim
+  - explainers
+  - node_modules
+  - vendor
+  - docs
+  - PLAN.md
+  - AGENTS.md
+  - README.md
+  - SETUP.md
+  - CONTRIBUTING.md
+  - DEPLOYMENT.md
+  - docker-compose.yml
+  - src
+  - "2026"
+  - private

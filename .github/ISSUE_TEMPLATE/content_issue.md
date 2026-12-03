@@ -11,8 +11,8 @@ Chương nào có vấn đề? (ví dụ: Chapter 01, Chapter 02)
 Which chapter has the issue? (e.g., Chapter 01, Chapter 02)
 
 **Bài giảng / Lesson**
-Bài giảng cụ thể nào? (ví dụ: 01_01_optimization_problems)
-Which specific lesson? (e.g., 01_01_optimization_problems)
+Bài giảng cụ thể nào? (ví dụ: 01_02_Ten_Bai)
+Which specific lesson? (e.g., 01_02_Ten_Bai)
 
 **Loại vấn đề / Issue Type**
 - [ ] Lỗi toán học / Mathematical error

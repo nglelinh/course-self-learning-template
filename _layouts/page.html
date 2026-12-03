@@ -2,55 +2,70 @@
 layout: default
 ---
 
-<h1>{{page.chapter}}. {{page.title}}</h1>
-
-{% assign full_name = page.chapter | prepend: "chapter" %}
+{% comment %}
+  Chapter landing page (contents/{lang}/chapterXX/index.html) or a plain page.
+  Front matter: title, chapter ("XX"), lang. Optional: subtitle, summary.
+  The page body (if any) is shown under the header; the lesson list is generated
+  from posts in the same language and chapter, sorted by `order`.
+{% endcomment %}
 {% assign current_lang = page.lang | default: site.default_lang %}
-{% assign all_posts = site.categories[full_name] | sort_natural %}
-{% assign post_list = all_posts | where: "lang", current_lang %}
 
-{% if page.chapter == "26" %}
-  {% assign full_name = "reference" %}
-  {% assign all_posts = site.categories[full_name] | sort_natural %}
-  {% assign post_list = all_posts | where: "lang", current_lang %}
+{% if page.chapter %}
+  {% assign chapter_num = page.chapter | plus: 0 %}
+  {% assign chapter_key = chapter_num | append: "" %}
+  {% if page.posts_category %}
+    {% assign cat_name = page.posts_category %}
+  {% else %}
+    {% assign cat_name = page.chapter | prepend: "chapter" %}
+  {% endif %}
+  {% assign chapter_posts = "" | split: "" %}
+  {% for p in site.categories[cat_name] %}
+    {% if p.lang == current_lang or p.lang == nil %}{% assign chapter_posts = chapter_posts | push: p %}{% endif %}
+  {% endfor %}
+  {% assign chapter_posts = chapter_posts | sort: "date" | sort: "order" %}
+
+<article class="textbook-chapter-page">
+  <header class="textbook-chapter-header">
+    <p class="textbook-chapter-label">{% t chapter_label %} {{ chapter_num }}</p>
+    <h1 class="textbook-chapter-title">{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="textbook-chapter-subtitle">{{ page.subtitle }}</p>{% endif %}
+  </header>
+
+  {% if page.summary %}
+  <div class="textbook-chapter-overview">{{ page.summary | markdownify }}</div>
+  {% endif %}
+
+  {{ content }}
+
+  {% if chapter_posts.size > 0 %}
+  <section class="textbook-toc">
+    <h2 class="textbook-toc-heading">{% t chapter_contents %}</h2>
+    <ol class="textbook-toc-list">
+      {% for post in chapter_posts %}
+      <li class="textbook-toc-item">
+        <span class="textbook-toc-number">{{ chapter_num }}.{{ post.order }}</span>
+        <div class="textbook-toc-body">
+          <a class="textbook-toc-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% assign toc_excerpt = post.excerpt | strip_html | strip_newlines | strip %}
+          {% if toc_excerpt != "" %}<p class="textbook-toc-excerpt">{{ toc_excerpt | truncate: 160 }}</p>{% endif %}
+          {% if post.lesson_type == 'optional' %}
+            <span class="textbook-toc-badge optional">{% t optional %}</span>
+          {% else %}
+            <span class="textbook-toc-badge required">{% t required %}</span>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% else %}
+  <div class="textbook-chapter-empty"><p>{% t chapter_empty %}</p></div>
+  {% endif %}
+</article>
+
+{% else %}
+<div class="page">
+  <h1 class="page-title">{{ page.title }}</h1>
+  {{ content }}
+</div>
 {% endif %}
-
-<!-- Get first post and show it -->
-{% assign first_post = post_list | first %}
-{{first_post.content}}
-
-<!-- Remove first element from post_list which is already shown above. -->
-{% assign post_list = post_list | shift %}  
-
-<!-- List up the posts in the chapter -->
-<ul style="list-style: none;">
-{% for post in post_list %}
-  {% assign title_parts = post.title | split: " " %}
-  {% assign subchapter = title_parts | first %}
-  {% assign subchapter_level = subchapter | split: "-" %}
-  {% if subchapter_level.size < 3 %}
-    <li style="text-align:left; vertical-align: middle; margin-left: -2em; margin-top: 5px;" >
-      <a href="{{ post.url | absolute_url }}">{{post.title}}</a>
-      {% if post.lesson_type %}
-        {% if post.lesson_type == 'required' %}
-          <span class="lesson-badge required">{% t required %}</span>
-        {% elsif post.lesson_type == 'optional' %}
-          <span class="lesson-badge optional">{% t optional %}</span>
-        {% endif %}
-      {% endif %}
-    </li>
-  {% endif %}
-  {% if subchapter_level.size >= 3 %}
-    <li style="text-align:left; vertical-align: middle;  margin-left: 0em;" >
-      <a href="{{ post.url | absolute_url }}"> {{ post.title }}</a>
-      {% if post.lesson_type %}
-        {% if post.lesson_type == 'required' %}
-          <span class="lesson-badge required">{% t required %}</span>
-        {% elsif post.lesson_type == 'optional' %}
-          <span class="lesson-badge optional">{% t optional %}</span>
-        {% endif %}
-      {% endif %}
-    </li>
-  {% endif %}
-{% endfor %}
-</ul>

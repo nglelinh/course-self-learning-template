@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng các số lẻ = n²</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #111827; }
+  .wrap { padding: 16px; }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  #grid { margin-top: 14px; display: grid; gap: 3px; width: max-content; }
+  .cell { width: 26px; height: 26px; border-radius: 3px; }
+  #out { font-size: 1.05rem; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <label for="n">n = <b id="nv">4</b></label>
+    <input id="n" type="range" min="1" max="10" value="4">
+  </div>
+  <div id="grid"></div>
+  <div id="out"></div>
+</div>
+<script>
+  /* Self-contained: no external scripts. Each L-shaped layer k has 2k-1 cells. */
+  var colors = ["#2c5282","#9c4221","#2f855a","#6b46c1","#b7791f","#c53030","#2b6cb0","#319795","#d53f8c","#4a5568"];
+  function draw() {
+    var n = +document.getElementById("n").value;
+    document.getElementById("nv").textContent = n;
+    var g = document.getElementById("grid");
+    g.style.gridTemplateColumns = "repeat(" + n + ", 26px)";
+    g.innerHTML = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      var k = Math.max(r, c);
+      var d = document.createElement("div");
+      d.className = "cell"; d.style.background = colors[k % colors.length];
+      g.appendChild(d);
+    }
+    var terms = [];
+    for (var k = 1; k <= n; k++) terms.push(2 * k - 1);
+    document.getElementById("out").textContent = terms.join(" + ") + " = " + (n * n) + " = " + n + "²";
+  }
+  document.getElementById("n").addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>

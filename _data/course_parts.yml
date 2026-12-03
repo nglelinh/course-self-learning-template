@@ -1,0 +1,12 @@
+# Optional: group chapters into parts in the sidebar.
+# Leave `parts` empty (or delete this file) for a flat chapter list.
+# Lessons are NOT listed here: the sidebar reads posts and sorts them by `order`.
+#
+# parts:
+#   - title_vi: "Phần I: Nền tảng"
+#     title_en: "Part I: Foundations"
+#     chapters: [0, 1, 2]
+#   - title_vi: "Phần II: ..."
+#     title_en: "Part II: ..."
+#     chapters: [3, 4]
+parts: []
