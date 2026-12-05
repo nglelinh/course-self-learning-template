@@ -72,7 +72,7 @@ manim/reels/             mã nguồn reel, common.py, fx_glow.py, vo/ (lồng ti
 
 - Công thức: `$...$` inline, `$$...$$` hiển thị. Macro chung (`\R`, `\abs{}`, `\norm{}`...) ở `public/js/mathjax-config.js`.
 - Khối: `<div class="textbook-definition|textbook-theorem|textbook-lemma|textbook-proof" markdown="1">`. Chứng minh tự kết thúc bằng ∎.
-- Giả thuyết, bài toán mở: `<div class="textbook-statement" markdown="1">` với nhãn in đậm như `**Giả thuyết Riemann.**`. Không có nhãn thì tự hiện "Phát biểu" (EN: "Statement"), hoặc đặt nhãn bằng `data-title="Giả thuyết"`.
+- Giả thuyết, bài toán mở: `<div class="textbook-statement" markdown="1">` với nhãn in đậm như `**Giả thuyết Riemann.**`. Không có nhãn thì tự hiện "Phát biểu" (EN: "Statement"), hoặc đặt nhãn bằng `data-title="Giả thuyết"`. Khối này cũng dùng cho nguyên lý, quy tắc và ý cần ghi nhớ. Kết quả đã chứng minh thì dùng `textbook-theorem`.
 - Khác: `textbook-objectives`, `textbook-example`, `textbook-equation` (đánh số tự động), `content-box insight-box|warning-box|summary-box|note-box textbook-block`, `<details><summary>Đáp án</summary>`.
 - Tiêu đề `##`/`###` được đánh số tự động 1., 1.1 (không kèm số bài). Không gõ số tay.
 - Minh hoạ: `{% include interactive-frame.html path="interactives/chapterCC/ten.html" title="Minh hoạ: ..." %}`.
