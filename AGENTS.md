@@ -68,6 +68,9 @@ excerpt: "One sentence for the chapter TOC."
 - **Blocks**: `<div class="textbook-definition|textbook-theorem|textbook-lemma|textbook-proof" markdown="1">`,
   first line a bold label (`**Định nghĩa 2 (Tên).**`). Corollary/proposition use `textbook-theorem`.
   Proofs end with ∎ automatically; add `textbook-proof-marked` if the text already has one.
+  Unproved statements (conjecture, open problem, e.g. `**Giả thuyết Riemann.**`, `**Bài toán mở.**`) use
+  `textbook-statement` (same frame, purple). No bold label → auto label "Phát biểu"/"Statement";
+  or set one with `data-title="Giả thuyết"`. Never put a proved result in it.
   Also: `textbook-objectives`, `textbook-example`, `textbook-equation` (+ `<span class="textbook-equation-number">`),
   `content-box insight-box|warning-box|summary-box|note-box textbook-block`.
 - **Numbering**: `##` → 1., `###` → 1.1, `####` → 1.1.1, without the lesson prefix. Do not type numbers in headings.
