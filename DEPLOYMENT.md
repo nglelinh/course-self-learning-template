@@ -1,3 +1,6 @@
+> **Note:** courses from this template now deploy to **Cloudflare Pages** with Mezon login; see [MEZON_LOGIN.md](MEZON_LOGIN.md).
+> The GitHub Pages notes below are kept for reference only.
+
 # GitHub Pages Deployment Setup
 
 This site uses **GitHub Actions** for deployment to enable custom Jekyll plugins.

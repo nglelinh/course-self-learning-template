@@ -51,4 +51,5 @@
     gtag('config', '{{ site.google_analytics_id }}');
   </script>
   {% endif %}
+  {% if site.mezon_login.enabled %}<link rel="stylesheet" href="{{ site.baseurl }}/public/css/mezon-login.css">{% endif %}
 </head>

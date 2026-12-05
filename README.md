@@ -42,7 +42,7 @@ Chương `00` là chương mẫu. Bài 0.1 (`contents/vi/chapter00/_posts/`, `co
    Bản vi và en của cùng một bài phải có cùng `chapter` và `order` để nút chuyển ngôn ngữ tìm được nhau.
 6. **Xoá phần mẫu**: chương `00` mẫu (hoặc viết lại thành chương chuẩn bị), `interactives/chapter00/`, `manim/reels/sample_reel.py`, `vo_scripts_sample_reel.py`; sửa `home/_posts/` và `AUTHORS.md`.
 7. **Quy ước riêng của khoá**: thêm một file trong `.cursor/rules/` (ví dụ `<môn>-lessons.mdc`) và mục "Course conventions" trong `AGENTS.md`.
-8. **GitHub Pages**: *Settings → Pages → Source: GitHub Actions*. Mỗi lần push lên `main` thì workflow `.github/workflows/jekyll.yml` build và deploy.
+8. **Cloudflare Pages + đăng nhập Mezon**: làm theo checklist trong [`MEZON_LOGIN.md`](MEZON_LOGIN.md) (tạo project Pages, đặt secret, đăng ký callback Mezon). Mỗi lần push lên `main` thì workflow `.github/workflows/cloudflare-pages.yml` build và deploy. Không dùng GitHub Pages nữa.
 
 ## Chạy thử
 

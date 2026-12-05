@@ -57,3 +57,5 @@ Desktop.ini
 .env
 .env.*
 *.env
+.dev.vars
+.wrangler/

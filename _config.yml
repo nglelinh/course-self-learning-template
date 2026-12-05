@@ -100,3 +100,16 @@ exclude:
   - src
   - "2026"
   - private
+  - functions
+  - tests
+  - MEZON_LOGIN.md
+  - scripts/mezon
+
+# Login with Mezon (Cloudflare Pages Functions in functions/; see MEZON_LOGIN.md).
+# _config.cloudflare.yml turns it on for the Cloudflare build.
+mezon_login:
+  enabled: false
+  auth_base: ""
+
+include:
+  - _routes.json
