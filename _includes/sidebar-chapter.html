@@ -29,7 +29,7 @@
     {% for lesson in chapter_posts %}
     <a class="sidebar-nav-item sidebar-lesson{% if page.url == lesson.url %} active{% endif %}" href="{{ lesson.url | absolute_url }}">
       <span class="sidebar-lesson-num">{{ node_key }}.{{ lesson.order }}</span>
-      <span class="sidebar-lesson-title">{{ lesson.title | escape }}{% if lesson.lesson_type == 'optional' %} <span class="lesson-badge optional">{% t optional %}</span>{% endif %}</span>
+      <span class="sidebar-lesson-title">{{ lesson.title | escape }}</span>
     </a>
     {% endfor %}
   </div>

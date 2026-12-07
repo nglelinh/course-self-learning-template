@@ -295,37 +295,6 @@
     color: #dc3545;
 }
 
-/* Badges and Labels */
-.lesson-badge {
-    display: inline-block;
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-size: 0.75em;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.lesson-badge.required {
-    background: #dc3545;
-    color: white;
-}
-
-.lesson-badge.optional {
-    background: #6c757d;
-    color: white;
-}
-
-.badge-required {
-    background: #dc3545;
-    color: white;
-}
-
-.badge-optional {
-    background: #6c757d;
-    color: white;
-}
-
 /* Sidebar Enhancements */
 .sidebar-section h4,
 .sidebar-section-heading {

@@ -51,11 +51,6 @@ layout: default
           <a class="textbook-toc-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
           {% assign toc_excerpt = post.excerpt | strip_html | strip_newlines | strip %}
           {% if toc_excerpt != "" %}<p class="textbook-toc-excerpt">{{ toc_excerpt | truncate: 160 }}</p>{% endif %}
-          {% if post.lesson_type == 'optional' %}
-            <span class="textbook-toc-badge optional">{% t optional %}</span>
-          {% else %}
-            <span class="textbook-toc-badge required">{% t required %}</span>
-          {% endif %}
         </div>
       </li>
       {% endfor %}

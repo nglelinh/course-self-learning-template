@@ -25,7 +25,6 @@ layout: default
     {% if chapter_slug != "" %}<p class="textbook-chapter-label">{% t chapter_label %} {{ chapter_num }}</p>{% endif %}
     <h1 class="textbook-lesson-title">
       {% if chapter_slug != "" %}{{ chapter_num }}.{{ lesson_num }} {% endif %}{{ page.title }}
-      {% if page.lesson_type == 'optional' %}<span class="lesson-badge optional large">{% t optional %}</span>{% endif %}
     </h1>
   </header>
 
