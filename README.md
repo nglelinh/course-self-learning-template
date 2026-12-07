@@ -1,6 +1,6 @@
 # Course Self-Learning Template
 
-Khung Jekyll song ngữ (Việt/Anh) cho các khoá tự học của Nguyễn Lê Linh. Giao diện và quy ước theo chuẩn học thuật thống nhất:
+Khung Jekyll song ngữ (Việt/Anh) cho các khoá tự học. Giao diện và quy ước theo chuẩn học thuật thống nhất:
 bố cục kiểu giáo trình, khối định nghĩa/định lý/bổ đề/chứng minh (∎), đánh số mục tự động, menu chương gập mở
 với bài sắp theo `order`, Minh hoạ nhúng bằng iframe, reel Manim 9:16.
 

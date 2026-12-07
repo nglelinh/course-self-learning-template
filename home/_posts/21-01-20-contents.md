@@ -3,7 +3,6 @@ layout: post
 title: contents
 chapter: home
 order: 1
-owner: Your Name
 ---
 
 A comprehensive introduction to [your course subject], covering fundamental concepts, practical applications, and advanced topics.

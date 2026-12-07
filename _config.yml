@@ -57,10 +57,6 @@ t:
     content_updating: "Nội dung đang được cập nhật..."
     open_interactive: "Mở minh hoạ ở cửa sổ riêng"
 
-# About/contact
-author:
-  name:              Nguyen Le Linh
-  email:             nglelinh@gmail.com
 
 # Gems
 plugins:

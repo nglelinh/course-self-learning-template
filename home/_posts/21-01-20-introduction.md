@@ -3,7 +3,6 @@ layout: post
 title: introduction
 order: 3
 chapter: home
-owner: Your Name
 ---
 
 # Welcome to [Your Course Name]
@@ -46,7 +45,6 @@ To get the most out of this course, you should have:
 ## Support and Feedback
 
 If you have questions or feedback, please:
-- Contact the instructor (see Authors page)
 - Join our community discussions
 
 Let's begin your learning journey!
