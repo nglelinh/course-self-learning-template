@@ -77,6 +77,8 @@ markdown: kramdown
 
 # Analytics (empty = off)
 google_analytics_id: ""
+# Cloudflare Web Analytics (site token, public)
+cloudflare_analytics_token: ""
 
 # Not part of the site. Private data (grades, attendance, student codes) never goes in the repo at all:
 # keep it in a gitignored folder such as 2026/ or private/.
