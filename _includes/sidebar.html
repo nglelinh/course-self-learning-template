@@ -9,8 +9,11 @@
   Optional grouping into parts: _data/course_parts.yml (see the comment in that file).
 {% endcomment %}
 {% assign current_lang = page.lang | default: site.default_lang %}
-{% assign chapter_pages = site.pages | where: "lang", current_lang | where: "layout", "page" | sort: "chapter" %}
-{% assign lang_posts = site.posts | where: "lang", current_lang %}
+{% comment %} Indexes are precomputed once per build by _plugins/site_indexes.rb; fall back to the full scan if absent. {% endcomment %}
+{% assign chapter_pages = site.data.chapter_pages_by_lang[current_lang] %}
+{% unless chapter_pages %}{% assign chapter_pages = site.pages | where: "lang", current_lang | where: "layout", "page" | sort: "chapter" %}{% endunless %}
+{% assign lang_posts = site.data.lang_posts_by_lang[current_lang] %}
+{% unless lang_posts %}{% assign lang_posts = site.posts | where: "lang", current_lang %}{% endunless %}
 {% assign page_chapter_key = "" %}
 {% if page.chapter %}{% assign page_chapter_key = page.chapter | plus: 0 | append: "" %}{% endif %}
 
@@ -29,29 +32,10 @@
     <div class="sidebar-section">
       <h4 class="sidebar-section-heading">{% t chapters %}</h4>
 
-      {% if site.data.course_parts.parts.size > 0 %}
-        {% for part in site.data.course_parts.parts %}
-          <div class="sidebar-subsection">
-            <h5 class="sidebar-part-heading">{% if current_lang == "vi" %}{{ part.title_vi }}{% else %}{{ part.title_en | default: part.title_vi }}{% endif %}</h5>
-            {% for num in part.chapters %}
-              {% assign want = num | plus: 0 | append: "" %}
-              {% for node in chapter_pages %}
-                {% assign node_key = node.chapter | plus: 0 | append: "" %}
-                {% if node_key == want %}{% include sidebar-chapter.html node=node %}{% endif %}
-              {% endfor %}
-            {% endfor %}
-          </div>
-        {% endfor %}
-      {% else %}
-        {% for node in chapter_pages %}
-          {% if node.title and node.chapter %}{% include sidebar-chapter.html node=node %}{% endif %}
-        {% endfor %}
-      {% endif %}
-
-      {% if chapter_pages.size == 0 %}
-        <div class="sidebar-nav-item" style="color: #999; font-style: italic;">{% t content_updating %}</div>
-      {% endif %}
+      {% assign chapters_cache = site.data.chapter_sidebar_html[current_lang] %}
+      {% if page_chapter_key == "" and chapters_cache %}{{ chapters_cache }}{% else %}{% include sidebar-chapters.html %}{% endif %}
     </div>
+
   </nav>
 
   <div class="sidebar-item">

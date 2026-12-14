@@ -2,12 +2,17 @@
 {% assign node = include.node %}
 {% unless node.hidden %}
 {% assign node_key = node.chapter | plus: 0 | append: "" %}
-{% assign chapter_posts = "" | split: "" %}
-{% for p in lang_posts %}
-  {% assign p_key = p.chapter | plus: 0 | append: "" %}
-  {% if p_key == node_key %}{% assign chapter_posts = chapter_posts | push: p %}{% endif %}
-{% endfor %}
-{% assign chapter_posts = chapter_posts | sort: "date" | sort: "order" %}
+{% assign chapter_posts_index = site.data.chapter_posts_by_lang_chapter[current_lang] %}
+{% if chapter_posts_index %}
+  {% assign chapter_posts = chapter_posts_index[node_key] | default: empty_posts %}
+{% else %}
+  {% assign chapter_posts = "" | split: "" %}
+  {% for p in lang_posts %}
+    {% assign p_key = p.chapter | plus: 0 | append: "" %}
+    {% if p_key == node_key %}{% assign chapter_posts = chapter_posts | push: p %}{% endif %}
+  {% endfor %}
+  {% assign chapter_posts = chapter_posts | sort: "date" | sort: "order" %}
+{% endif %}
 {% assign in_chapter = false %}
 {% if page_chapter_key == node_key %}{% assign in_chapter = true %}{% endif %}
 {% assign nav_id = "nav-" | append: current_lang | append: "-" | append: node.chapter %}

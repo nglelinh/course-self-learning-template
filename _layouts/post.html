@@ -79,11 +79,16 @@ layout: default
 </script>
 
 {% comment %} Previous / next lesson in the same chapter and language, by `order`. {% endcomment %}
-{% assign siblings = "" | split: "" %}
-{% for p in site.posts %}
-  {% if p.lang == current_lang and p.categories contains chapter_slug %}{% assign siblings = siblings | push: p %}{% endif %}
-{% endfor %}
-{% assign siblings = siblings | sort: "date" | sort: "order" %}
+{% assign siblings_index = site.data.posts_by_lang_category[current_lang] %}
+{% if siblings_index %}
+  {% assign siblings = siblings_index[chapter_slug] | default: empty_posts %}
+{% else %}
+  {% assign siblings = "" | split: "" %}
+  {% for p in site.posts %}
+    {% if p.lang == current_lang and p.categories contains chapter_slug %}{% assign siblings = siblings | push: p %}{% endif %}
+  {% endfor %}
+  {% assign siblings = siblings | sort: "date" | sort: "order" %}
+{% endif %}
 {% assign prev_post = nil %}{% assign next_post = nil %}{% assign found = false %}
 {% for p in siblings %}
   {% if found and next_post == nil %}{% assign next_post = p %}{% endif %}
