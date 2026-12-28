@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Danh mục Block Asset theo nhóm Entity — Course Template</title>
+  <title>Blocks, Skills &amp; Style Definitions — Course Template</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <style>
     :root {
@@ -94,24 +94,23 @@
     button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     [data-theme="dark"] button.active { color: #052e1c; }
 
-    main { max-width: 1320px; margin: 0 auto; padding: 20px 22px 60px; }
+    main { max-width: 1320px; margin: 0 auto; padding: 20px 22px 64px; }
 
-    /* Intro & Quick Jump Nav */
+    /* Top Section Tabs */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
       padding: 18px 22px;
       margin-bottom: 18px;
-      display: flex; flex-wrap: wrap; gap: 16px;
+      display: flex; flex-wrap: wrap; gap: 14px;
       align-items: center; justify-content: space-between;
     }
     .hero h1 { margin: 0 0 4px; font-size: 1.35rem; }
     .hero p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    .jump-bar {
-      display: flex; flex-wrap: wrap; gap: 7px;
-      margin-bottom: 22px;
-    }
+    .top-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
     .jump-pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 12px;
@@ -128,15 +127,23 @@
     [data-theme="dark"] .jump-pill.active { color: #052e1c; }
     .jump-count {
       font-family: ui-monospace, monospace; font-size: 11px;
-      opacity: 0.8; background: rgba(100,116,139,0.14);
+      opacity: 0.85; background: rgba(100,116,139,0.14);
       padding: 1px 6px; border-radius: 999px;
     }
 
-    /* Group Section */
-    .group-section {
-      margin-bottom: 30px;
-      scroll-margin-top: 82px;
+    /* Group & Major Section */
+    .major-section { margin-top: 40px; scroll-margin-top: 78px; }
+    .major-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--accent-bright);
     }
+    .major-head h2 { margin: 0; font-size: 1.28rem; }
+    .major-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); width: 100%; }
+
+    .group-section { margin-bottom: 30px; scroll-margin-top: 82px; }
     .group-head {
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
       gap: 8px 14px;
@@ -151,7 +158,7 @@
       font-size: 18px; background: var(--accent-soft);
       border: 1px solid rgba(16, 185, 129, 0.25);
     }
-    .group-head h2 { margin: 0; font-size: 1.15rem; }
+    .group-head h2, .group-head h3 { margin: 0; font-size: 1.12rem; }
     .group-key {
       font-family: ui-monospace, monospace; font-size: 12px;
       color: var(--subtle); background: var(--surface-2);
@@ -165,12 +172,8 @@
       padding: 3px 10px; border-radius: 999px;
     }
 
-    /* Card Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(226px, 1fr));
-      gap: 14px;
-    }
+    /* Block Card Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 14px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border-soft);
@@ -203,8 +206,79 @@
     .copy-row { display: flex; gap: 5px; margin-top: auto; padding-top: 4px; }
     .copy-row button { flex: 1; justify-content: center; font-size: 11.5px; padding: 5px 5px; }
 
+    /* Skills Grid */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .skill-card:hover { transform: translateY(-2px); border-color: var(--accent-bright); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .skill-name { font-family: ui-monospace, monospace; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+    .skill-cat {
+      font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--muted);
+    }
+    .skill-desc { font-size: 13px; color: var(--muted); margin: 0; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .skill-tag {
+      font-family: ui-monospace, monospace; font-size: 11px;
+      background: var(--accent-soft); color: var(--accent);
+      padding: 2px 7px; border-radius: 6px;
+    }
+
+    /* Style Define Grids */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .swatch-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .swatch-card:hover { transform: translateY(-2px); border-color: var(--accent-bright); }
+    .swatch-color { height: 54px; border-bottom: 1px solid var(--border-soft); }
+    .swatch-meta { padding: 9px 11px; }
+    .swatch-name { font-size: 12.5px; font-weight: 700; }
+    .swatch-code { font-family: ui-monospace, monospace; font-size: 11px; color: var(--subtle); display: block; margin-top: 2px; }
+
+    .boxes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .box-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .box-sample {
+      padding: 10px 12px;
+      border-radius: 7px;
+      border-left: 4px solid #2c5282;
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+    .box-sample strong { display: block; margin-bottom: 2px; }
+    .box-sample.is-proof::after { content: "∎"; display: block; text-align: right; color: #475569; }
+    .box-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .box-foot code { font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 700; color: var(--accent); }
+
+    .typo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .typo-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .typo-sample { font-size: 1.12rem; margin: 6px 0; color: var(--ink); }
+
     .empty-state {
-      text-align: center; padding: 48px 20px;
+      text-align: center; padding: 40px 20px;
       background: var(--surface); border: 1px dashed var(--border);
       border-radius: 14px; color: var(--muted);
     }
@@ -231,13 +305,14 @@
   <header>
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
-      <strong>Danh mục Block Asset SVG</strong>
+      <strong>Template Assets Hub</strong>
       <span id="count" class="total-pill"></span>
     </div>
     <div class="controls">
-      <input id="q" type="search" placeholder="Tìm block theo tên, ID hoặc nhóm..." autocomplete="off">
+      <input id="q" type="search" placeholder="Tìm block, skill hoặc style define..." autocomplete="off">
       <button id="btn-view" type="button" title="Đổi giữa xem theo nhóm và lưới phẳng">☰ Xem theo nhóm</button>
-      <a class="btn" href="../../explore/index.html">Explorer ↗</a>
+      <a class="btn" href="#sec-skills">Skills (7)</a>
+      <a class="btn" href="#sec-styles">Style Define</a>
       <a class="btn" href="../../style-manager/index.html">Style Manager ↗</a>
       <button id="btn-theme" type="button">☾ Tối</button>
     </div>
@@ -246,14 +321,49 @@
   <main>
     <section class="hero">
       <div>
-        <h1>Toàn bộ 56 Block Asset theo 8 nhóm Entity (IT &amp; Toán)</h1>
-        <p>Nguồn dùng chung tại <code>public/blocks/</code> cho tất cả khóa học tự học. Bấm <code>&lt;img&gt;</code>, <code>&lt;use&gt;</code> hoặc <code>ExploreKit</code> trên từng thẻ để sao chép mã nhúng ngay.</p>
+        <h1>Block Assets, Skills &amp; Style Definitions</h1>
+        <p>Trang tổng hợp tập trung của <code>course-self-learning-template</code>: <strong>56 Block SVG</strong> chia theo 8 nhóm entity, <strong>7 Skill</strong> đã thu thập &amp; sử dụng, và toàn bộ <strong>Style Define</strong> chuẩn.</p>
       </div>
-      <div id="summary-badges" class="controls"></div>
+      <div class="top-jump">
+        <a class="btn" href="#catalog-root">🧩 56 Blocks</a>
+        <a class="btn" href="#sec-skills">🛠️ 7 Skills</a>
+        <a class="btn" href="#sec-styles">🎨 Style Define</a>
+      </div>
     </section>
 
     <nav id="jump-bar" class="jump-bar" aria-label="Nhảy nhanh tới từng nhóm entity"></nav>
     <div id="catalog-root"></div>
+
+    <!-- COLLECTED SKILLS SECTION -->
+    <section id="sec-skills" class="major-section">
+      <div class="major-head">
+        <h2>🛠️ Các Skill đã thu thập &amp; sử dụng</h2>
+        <span class="group-badge">7 skills</span>
+        <p>Danh sách các bộ quy trình (skills) đang dùng chung để xây dựng bài giảng, sơ đồ kỹ thuật, video Manim, trang Explorer và khóa học Piano.</p>
+      </div>
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+
+    <!-- STYLE DEFINITIONS SECTION -->
+    <section id="sec-styles" class="major-section">
+      <div class="major-head">
+        <h2>🎨 Style Define chuẩn (Design Tokens &amp; Pedagocial Boxes)</h2>
+        <span class="group-badge">course-theme.css · content-boxes.css · hardware-diagram-svg</span>
+        <p>Bấm vào bất kỳ ô màu hoặc nút <strong>Copy</strong> nào để sao chép biến CSS / mã Markdown chuẩn.</p>
+      </div>
+
+      <div class="group-head"><h3>1. Bảng màu giao diện khóa học (<code>course-theme.css</code>)</h3></div>
+      <div id="theme-swatches" class="swatch-grid"></div>
+
+      <div class="group-head"><h3>2. Bảng màu sơ đồ kỹ thuật (<code>hardware-diagram-svg</code>)</h3></div>
+      <div id="svg-swatches" class="swatch-grid"></div>
+
+      <div class="group-head"><h3>3. Hệ Font chữ chuẩn (Typography)</h3></div>
+      <div id="typo-grid" class="typo-grid"></div>
+
+      <div class="group-head"><h3>4. 4 Khối học thuật &amp; 8 Hộp sư phạm (<code>content-boxes.css</code>)</h3></div>
+      <div id="boxes-grid" class="boxes-grid"></div>
+    </section>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite">Đã sao chép!</div>
@@ -261,50 +371,74 @@
   <script src="blocks.js"></script>
   <script>
     const GROUPS = [
-      {
-        id: "compute", icon: "⚙️",
-        vi: "Xử lý & Tính toán (Compute)", en: "Compute",
-        desc: "CPU, GPU, ALU, Control Unit, tập thanh ghi và Tensor Core cho Kiến trúc Máy tính & Song song."
-      },
-      {
-        id: "memory", icon: "💾",
-        vi: "Bộ nhớ & Lưu trữ (Memory & Storage)", en: "Memory & Storage",
-        desc: "RAM DIMM, Cache L1/L2/L3, HBM/VRAM, SSD NVMe, HDD cơ khí và băng từ."
-      },
-      {
-        id: "system", icon: "🖥️",
-        vi: "Hệ thống, Bo mạch & Nguồn (System)", en: "System & Board",
-        desc: "Thùng máy, bo mạch chủ PCB xanh ngọc, PSU, quạt tản nhiệt, cổng I/O và đồng hồ xung."
-      },
-      {
-        id: "peripheral", icon: "🖱️",
-        vi: "Thiết bị ngoại vi (Peripherals)", en: "Peripherals",
-        desc: "Màn hình, bàn phím, chuột, webcam, loa, micro, máy in, tay cầm và joystick."
-      },
-      {
-        id: "network", icon: "🌐",
-        vi: "Mạng, Cloud & Dịch vụ (Network & Cloud)", en: "Network & Cloud",
-        desc: "Router, switch, rack máy chủ, đám mây, API Gateway, load balancer, container pod và gói tin."
-      },
-      {
-        id: "cs", icon: "🧠",
-        vi: "Khoa học Máy tính, AI & Bảo mật (CS, AI & Security)", en: "CS, AI & Security",
-        desc: "Cơ sở dữ liệu, cây nhị phân, đồ thị, bảng băm, stack/queue, máy trạng thái, mạng nơ-ron và mật mã."
-      },
-      {
-        id: "calculus", icon: "∫",
-        vi: "Giải tích (Calculus)", en: "Calculus",
-        desc: "Giới hạn ε–δ, tiếp tuyến đạo hàm, tích phân Riemann, chuỗi Taylor, trường vector và biên Stokes."
-      },
-      {
-        id: "math", icon: "📐",
-        vi: "Đại số & Toán đại học (Algebra & Math)", en: "Algebra & Math",
-        desc: "Ma trận, không gian vector, trị riêng, phân phối chuẩn Gauss, biểu đồ Venn, đa tạp và tối ưu hóa."
-      }
+      { id: "compute", icon: "⚙️", vi: "Xử lý & Tính toán (Compute)", en: "Compute", desc: "CPU, GPU, ALU, Control Unit, tập thanh ghi và Tensor Core cho Kiến trúc Máy tính & Song song." },
+      { id: "memory", icon: "💾", vi: "Bộ nhớ & Lưu trữ (Memory & Storage)", en: "Memory & Storage", desc: "RAM DIMM, Cache L1/L2/L3, HBM/VRAM, SSD NVMe, HDD cơ khí và băng từ." },
+      { id: "system", icon: "🖥️", vi: "Hệ thống, Bo mạch & Nguồn (System)", en: "System & Board", desc: "Thùng máy, bo mạch chủ PCB xanh ngọc, PSU, quạt tản nhiệt, cổng I/O và đồng hồ xung." },
+      { id: "peripheral", icon: "🖱️", vi: "Thiết bị ngoại vi (Peripherals)", en: "Peripherals", desc: "Màn hình, bàn phím, chuột, webcam, loa, micro, máy in, tay cầm và joystick." },
+      { id: "network", icon: "🌐", vi: "Mạng, Cloud & Dịch vụ (Network & Cloud)", en: "Network & Cloud", desc: "Router, switch, rack máy chủ, đám mây, API Gateway, load balancer, container pod và gói tin." },
+      { id: "cs", icon: "🧠", vi: "Khoa học Máy tính, AI & Bảo mật (CS, AI & Security)", en: "CS, AI & Security", desc: "Cơ sở dữ liệu, cây nhị phân, đồ thị, bảng băm, stack/queue, máy trạng thái, mạng nơ-ron và mật mã." },
+      { id: "calculus", icon: "∫", vi: "Giải tích (Calculus)", en: "Calculus", desc: "Giới hạn ε–δ, tiếp tuyến đạo hàm, tích phân Riemann, chuỗi Taylor, trường vector và biên Stokes." },
+      { id: "math", icon: "📐", vi: "Đại số & Toán đại học (Algebra & Math)", en: "Algebra & Math", desc: "Ma trận, không gian vector, trị riêng, phân phối chuẩn Gauss, biểu đồ Venn, đa tạp và tối ưu hóa." }
+    ];
+
+    const SKILLS = [
+      { name: "course-explorer", cat: "Explorer / UI", desc: "Xây dựng, nâng cấp và audit trang /explore/ đa cấp: chống tràn chữ bằng ExploreKit.fitText(), hiển thị toán chuẩn in KaTeX + mathPill(), hiệu ứng hover/focus/flow và audit_explorer.js.", tags: ["fitText", "KaTeX 0.16", "hover/flow", "VI/EN"] },
+      { name: "hardware-diagram-svg", cat: "SVG / Design", desc: "Vẽ sơ đồ kỹ thuật phẳng sạch kiểu Inside-the-Computer: nền chấm #F8FAFC, bo mạch PCB xanh ngọc #11694F, chip #1E252D, quạt 5 cánh, dây đứt nét và legend gọn.", tags: ["Flat Vector", "Dot-Grid", "PCB Emerald", "XML Valid"] },
+      { name: "soan-bai-giang", cat: "Nội dung / Sư phạm", desc: "Soạn mới hoặc nâng cấp bài giảng khóa học song ngữ VI–EN trên Jekyll theo quy trình sư phạm 8 bước và hệ thống bài tập 5 bậc.", tags: ["8-step flow", "5-tier exercises", "VI/EN", "Jekyll"] },
+      { name: "course-manim-reel", cat: "Video / Manim", desc: "Tạo video dọc 9:16 (1080×1920 MP4) Manim phong cách 3D-neon, chuyển động dẫn dắt, chữ tiếng Việt và nhạc nền dịu nhẹ nhúng vào từng bài học.", tags: ["9:16 MP4", "3D-Neon", "Manim", "Ambient"] },
+      { name: "course-manim-voice", cat: "Video / Audio", desc: "Tạo reel Manim kết hợp lồng tiếng tự nhiên Việt/Anh bằng Gemini TTS (vo_gemini.py), đồng bộ timeline chính xác, loudnorm và ducked music bed.", tags: ["Gemini TTS", "Timeline Sync", "loudnorm", "AAC"] },
+      { name: "living-textbook-video", cat: "Video / Textbook", desc: "Tạo video giải thích ngắn kiểu 'Living Math Textbook' (15–30s): nền giấy ấm, chữ LaTeX Computer Modern, zoom macro công thức sang hình học động.", tags: ["Warm Paper", "LaTeX Macro", "16:9 / 9:16"] },
+      { name: "piano-lesson-video", cat: "Music / Education", desc: "Tạo video học Piano 16:9 Full HD chia đôi màn hình (bản nhạc + quả bóng nảy 3D trên, phím đàn 61 phím dưới), audio stereo 48 kHz và PDF in.", tags: ["Split-screen", "61 keys", "48 kHz", "LilyPond"] }
+    ];
+
+    const THEME_SWATCHES = [
+      { name: "Course Background", token: "--course-bg", val: "#ffffff" },
+      { name: "Subtle Surface", token: "--course-bg-subtle", val: "#f7f7f5" },
+      { name: "Primary Ink", token: "--course-text", val: "#1a1a1a" },
+      { name: "Muted Text", token: "--course-muted", val: "#525252" },
+      { name: "Border Light", token: "--course-border", val: "#e5e5e5" },
+      { name: "Border Strong", token: "--course-border-strong", val: "#c8c8c8" },
+      { name: "Academic Accent", token: "--course-accent", val: "#2c5282" },
+      { name: "Accent Hover", token: "--course-accent-hover", val: "#1a365d" },
+      { name: "Sidebar Charcoal", token: "--course-sidebar-bg", val: "#202020" }
+    ];
+
+    const SVG_SWATCHES = [
+      { name: "Dot-Grid Canvas", token: "canvas", val: "#F8FAFC" },
+      { name: "Chassis Metal", token: "chassis", val: "#D6DDE5" },
+      { name: "Motherboard PCB", token: "pcb-emerald", val: "#11694F" },
+      { name: "PCB Trace", token: "pcb-trace", val: "#3FB68A" },
+      { name: "IC Chip Dark", token: "chip-dark", val: "#1E252D" },
+      { name: "Silicon Die", token: "silicon-die", val: "#252A34" },
+      { name: "Control / Amber", token: "accent-amber", val: "#D97706" },
+      { name: "Data / Blue", token: "accent-blue", val: "#2563EB" },
+      { name: "Alert / Coral", token: "accent-coral", val: "#DC2626" },
+      { name: "Gold Pins", token: "gold-pad", val: "#C99A3C" }
+    ];
+
+    const TYPO_TOKENS = [
+      { label: "Body Serif", token: "--course-serif", family: '"Source Serif 4", "Palatino Linotype", Georgia, serif', sample: "Tích phân Riemann hội tụ về diện tích có dấu dưới đường cong." },
+      { label: "UI & Headings Sans", token: "--course-sans", family: '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif', sample: "Kiến trúc Máy tính & Toán học Đại học" },
+      { label: "Code & Addresses Mono", token: "--course-mono", family: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', sample: "0x7fff5fbff8c0 · ExploreKit.fitText(svg)" }
+    ];
+
+    const BOX_DEFINES = [
+      { cls: "textbook-definition", bg: "#eef4fb", border: "#2c5282", title: "Định nghĩa (Definition)", text: "Khối chuẩn học thuật cho định nghĩa chính thức." },
+      { cls: "textbook-theorem", bg: "#fdf3ec", border: "#9c4221", title: "Định lý (Theorem)", text: "Khối chuẩn học thuật cho định lý / hệ quả." },
+      { cls: "textbook-lemma", bg: "#fdf3ec", border: "#9c4221", title: "Bổ đề (Lemma)", text: "Khối chuẩn học thuật cho bổ đề hỗ trợ chứng minh." },
+      { cls: "textbook-proof", bg: "#f7f7f5", border: "#718096", title: "Chứng minh (Proof)", text: "Tự động thêm dấu kết thúc ∎ ở cuối.", proof: true },
+      { cls: "insight-box", bg: "#fff8dc", border: "#f4a261", title: "💡 Điểm mấu chốt", text: "Trực giác và ý tưởng then chốt của bài học." },
+      { cls: "exercise-box", bg: "#f0f8ff", border: "#2a9d8f", title: "✍️ Bài tập thực hành", text: "Hoạt động tự luyện cho người học." },
+      { cls: "summary-box", bg: "#e8f5e8", border: "#52b788", title: "✅ Tóm tắt", text: "Tổng kết các ý cần nhớ cuối mục/chương." },
+      { cls: "warning-box", bg: "#ffebee", border: "#e63946", title: "⚠️ Cảnh báo lỗi sai", text: "Nhấn mạnh bẫy logic hoặc lỗi lập trình." },
+      { cls: "info-box", bg: "#f8f9fa", border: "#6c757d", title: "ℹ️ Thông tin thêm", text: "Thông tin bổ sung và tài liệu tham khảo." },
+      { cls: "note-box", bg: "#f3e5f5", border: "#9c27b0", title: "📌 Ghi chú", text: "Lưu ý ký hiệu hoặc mẹo nhỏ bên lề." },
+      { cls: "example-box", bg: "#fff3e0", border: "#ff9800", title: "🔎 Ví dụ", text: "Ví dụ tính toán hoặc minh họa cụ thể." },
+      { cls: "question-box", bg: "#e0f7fa", border: "#00acc1", title: "❓ Tự kiểm tra", text: "Câu hỏi nhanh giúp kiểm tra mức độ hiểu." }
     ];
 
     let activeCat = "all";
-    let viewMode = "grouped"; // "grouped" | "flat"
+    let viewMode = "grouped";
     const root = document.getElementById("catalog-root");
     const qEl = document.getElementById("q");
     const jumpBar = document.getElementById("jump-bar");
@@ -335,16 +469,13 @@
       card.className = "card";
       card.innerHTML = `
         <div class="preview"><img src="${it.file}" alt="${it.en}" loading="lazy"></div>
-        <div class="id-row">
-          <span class="id">${it.id}</span>
-          <span class="dims">${it.w}×${it.h}</span>
-        </div>
+        <div class="id-row"><span class="id">${it.id}</span><span class="dims">${it.w}×${it.h}</span></div>
         <div class="meta-vi">${it.vi}</div>
         <div class="meta-en">${it.en}</div>
         <div class="copy-row">
-          <button type="button" data-mode="img" title="Copy thẻ HTML img">&lt;img&gt;</button>
-          <button type="button" data-mode="use" title="Copy SVG sprite use">&lt;use&gt;</button>
-          <button type="button" data-mode="ek" title="Copy mã ExploreKit.block">ExploreKit</button>
+          <button type="button" data-mode="img">&lt;img&gt;</button>
+          <button type="button" data-mode="use">&lt;use&gt;</button>
+          <button type="button" data-mode="js">JS</button>
         </div>`;
       card.querySelectorAll("button").forEach(btn => {
         btn.onclick = () => {
@@ -353,7 +484,7 @@
             ? `<img src="{{ '/public/blocks/svg/${it.id}.svg' | relative_url }}" alt="${it.en}" width="${it.w}">`
             : m === "use"
             ? `<use href="../public/blocks/sprites.svg#blk-${it.id}" x="0" y="0" width="${it.w}" height="${it.h}" />`
-            : `ExploreKit.block(svg, "${it.id}", 40, 40, ${it.w}, ${it.h}, { label: "${it.vi}", targetId: "${it.id}", go: go });`;
+            : `CourseBlocks.place(svg, "${it.id}", 40, 40, ${it.w}, ${it.h}, { label: "${it.vi}" });`;
           copyText(code, m.toUpperCase() + " · " + it.id);
         };
       });
@@ -378,17 +509,76 @@
         a.href = "#grp-" + g.id;
         a.innerHTML = `${g.icon} ${g.en} <span class="jump-count">${qEl.value.trim() ? shown + "/" + total : total}</span>`;
         a.onclick = (e) => {
-          if (activeCat !== "all" && activeCat !== g.id) {
-            e.preventDefault();
-            activeCat = g.id;
-            render();
-          } else if (viewMode === "flat") {
-            e.preventDefault();
-            activeCat = g.id;
-            render();
-          }
+          if (activeCat !== "all" && activeCat !== g.id) { e.preventDefault(); activeCat = g.id; render(); }
+          else if (viewMode === "flat") { e.preventDefault(); activeCat = g.id; render(); }
         };
         jumpBar.appendChild(a);
+      });
+    }
+
+    function renderSkills() {
+      const q = qEl.value.trim().toLowerCase();
+      const wrap = document.getElementById("skills-grid");
+      wrap.innerHTML = "";
+      const list = SKILLS.filter(s => !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.tags.some(t => t.toLowerCase().includes(q)));
+      list.forEach(s => {
+        const card = document.createElement("article");
+        card.className = "skill-card";
+        card.innerHTML = `
+          <div class="skill-top">
+            <span class="skill-name">${s.name}</span>
+            <span class="skill-cat">${s.cat}</span>
+          </div>
+          <p class="skill-desc">${s.desc}</p>
+          <div class="skill-tags">${s.tags.map(t => `<span class="skill-tag">${t}</span>`).join("")}</div>
+          <button type="button" style="margin-top:auto;">Copy tên skill</button>`;
+        card.querySelector("button").onclick = () => copyText(s.name, "skill " + s.name);
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderStyles() {
+      const renderSwatches = (elId, items) => {
+        const wrap = document.getElementById(elId);
+        wrap.innerHTML = "";
+        items.forEach(s => {
+          const card = document.createElement("div");
+          card.className = "swatch-card";
+          card.title = "Bấm để copy mã màu";
+          card.innerHTML = `<div class="swatch-color" style="background:${s.val}"></div>
+            <div class="swatch-meta"><div class="swatch-name">${s.name}</div><span class="swatch-code">${s.token}: ${s.val}</span></div>`;
+          card.onclick = () => copyText(s.token.startsWith("--") ? `${s.token}: ${s.val};` : s.val, s.name);
+          wrap.appendChild(card);
+        });
+      };
+      renderSwatches("theme-swatches", THEME_SWATCHES);
+      renderSwatches("svg-swatches", SVG_SWATCHES);
+
+      const tg = document.getElementById("typo-grid");
+      tg.innerHTML = "";
+      TYPO_TOKENS.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "typo-card";
+        card.innerHTML = `<div class="id">${t.token}</div><div class="typo-sample" style="font-family:${t.family}">${t.sample}</div><div class="meta-en">${t.label}</div>`;
+        tg.appendChild(card);
+      });
+
+      const bg = document.getElementById("boxes-grid");
+      bg.innerHTML = "";
+      BOX_DEFINES.forEach(b => {
+        const card = document.createElement("div");
+        card.className = "box-card";
+        const isAcad = b.cls.startsWith("textbook-");
+        const md = isAcad
+          ? `<div class="${b.cls}" markdown="1">\n**${b.title}**\n\n${b.text}\n</div>`
+          : `<div class="content-box ${b.cls}" markdown="1">\n**${b.title}**\n\n${b.text}\n</div>`;
+        card.innerHTML = `
+          <div class="box-sample ${b.proof ? "is-proof" : ""}" style="background:${b.bg};border-left-color:${b.border};">
+            <strong style="color:${isAcad ? b.border : "#1e293b"}">${b.title}</strong>${b.text}
+          </div>
+          <div class="box-foot"><code>.${b.cls}</code><button type="button">Copy MD</button></div>`;
+        card.querySelector("button").onclick = () => copyText(md, "." + b.cls);
+        bg.appendChild(card);
       });
     }
 
@@ -407,6 +597,7 @@
 
       document.getElementById("count").textContent = `${matched.length} / ${ALL_ITEMS.length} blocks`;
       renderJumpBar(matchedByCat);
+      renderSkills();
       root.innerHTML = "";
 
       if (matched.length === 0) {
@@ -456,6 +647,7 @@
       if (dark) { document.documentElement.removeAttribute("data-theme"); this.textContent = "☾ Tối"; }
       else { document.documentElement.setAttribute("data-theme", "dark"); this.textContent = "☀ Sáng"; }
     };
+    renderStyles();
     render();
   </script>
 </body>
