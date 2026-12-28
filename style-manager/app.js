@@ -144,9 +144,9 @@
     compute: "Compute & CPU/GPU",
     memory: "Memory & Storage",
     system: "System & Power",
-    peripherals: "Peripherals & I/O",
+    peripheral: "Peripherals & I/O",
     network: "Network & Cloud",
-    "cs-ai": "CS, AI & Security",
+    cs: "CS, AI & Security",
     calculus: "Giải tích (Calculus)",
     math: "Toán ĐH (Algebra/Math)"
   };
