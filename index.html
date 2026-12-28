@@ -3,11 +3,337 @@ layout: default
 title: Home
 ---
 
-{% include mezon-community.html %}
+<style>
+  .th-wrap {
+    max-width: 960px;
+    margin: 0 auto 2.5rem;
+    padding: 0 0.25rem;
+  }
+  .th-hero {
+    background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 1.75rem 1.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .th-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #065f46;
+    background: #d1fae5;
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    padding: 0.22rem 0.7rem;
+    margin-bottom: 0.75rem;
+  }
+  .th-hero h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    color: #0f172a;
+    border: 0;
+  }
+  .th-hero p {
+    margin: 0 0 1.1rem;
+    color: #334155;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  .th-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .th-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a !important;
+    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+  .th-btn:hover {
+    transform: translateY(-1px);
+    border-color: #059669;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  }
+  .th-btn-primary {
+    background: #065f46;
+    border-color: #065f46;
+    color: #ffffff !important;
+  }
+  .th-btn-primary:hover {
+    background: #047857;
+    border-color: #047857;
+  }
+  .th-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+  .th-stat {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .th-stat-num {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #065f46;
+    line-height: 1.15;
+  }
+  .th-stat-label {
+    font-size: 0.8rem;
+    color: #475569;
+    margin-top: 0.2rem;
+  }
+  .th-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .th-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 1.15rem 1.2rem;
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .th-card:hover {
+    transform: translateY(-2px);
+    border-color: #059669;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  }
+  .th-card-kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #047857;
+    margin-bottom: 0.35rem;
+  }
+  .th-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.08rem;
+    color: #0f172a;
+  }
+  .th-card p {
+    margin: 0 0 0.8rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #475569;
+    flex: 1;
+  }
+  .th-card-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #065f46;
+  }
+  .th-sec-title {
+    margin: 1.6rem 0 0.75rem;
+    font-size: 1.18rem;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.35rem;
+  }
+  .th-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-bottom: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .th-table th, .th-table td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .th-table th {
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .th-table tr:last-child td {
+    border-bottom: 0;
+  }
+  .th-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+  }
+  .th-note {
+    background: #f8fafc;
+    border-left: 3px solid #059669;
+    border-radius: 0 8px 8px 0;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.55;
+  }
+</style>
 
-{% assign page_list = site.categories.home | sort: "order" %}
-{% for page in page_list %}
-    {% if page.order %}
-        <p>{{page.content}}</p>
-    {% endif %}
-{% endfor %}
+<div class="th-wrap">
+  <section class="th-hero">
+    <span class="th-badge">Course Template Hub · Jekyll + Cloudflare Pages</span>
+    <h1>Kho lưu trữ Template, Asset &amp; Skills cho hệ thống khóa học tự học</h1>
+    <p>
+      Trang này tập trung toàn bộ tài nguyên dùng chung để xây dựng và đồng bộ các khóa học song ngữ Việt–Anh trên Jekyll:
+      <strong>56 block SVG</strong> theo 8 nhóm thực thể (IT, phần cứng, mạng, toán học),
+      <strong>7 skills tái sử dụng</strong> cho bài giảng, sơ đồ và video Manim,
+      cùng <strong>hệ thống style define</strong> chuẩn hóa và công cụ <strong>Style Manager</strong>.
+    </p>
+    <div class="th-actions">
+      <a class="th-btn th-btn-primary" href="{{ '/public/blocks/' | relative_url }}">Mở danh mục Block SVG (56)</a>
+      <a class="th-btn" href="{{ '/public/blocks/#sec-skills' | relative_url }}">Skills đã thu thập (7)</a>
+      <a class="th-btn" href="{{ '/public/blocks/#sec-styles' | relative_url }}">Style Define chuẩn</a>
+      <a class="th-btn" href="{{ '/style-manager/' | relative_url }}">Template Style Manager</a>
+    </div>
+  </section>
+
+  <section class="th-stats" aria-label="Thống kê nhanh">
+    <div class="th-stat">
+      <div class="th-stat-num">56</div>
+      <div class="th-stat-label">SVG Block Assets (8 nhóm thực thể)</div>
+    </div>
+    <div class="th-stat">
+      <div class="th-stat-num">7</div>
+      <div class="th-stat-label">Skills đã thu thập &amp; áp dụng</div>
+    </div>
+    <div class="th-stat">
+      <div class="th-stat-num">12</div>
+      <div class="th-stat-label">Hộp nội dung &amp; học thuật chuẩn</div>
+    </div>
+    <div class="th-stat">
+      <div class="th-stat-num">6</div>
+      <div class="th-stat-label">Mục quản lý trong Style Manager</div>
+    </div>
+  </section>
+
+  <h2 class="th-sec-title">1. Tài nguyên chính trong Template</h2>
+  <div class="th-grid">
+    <a class="th-card" href="{{ '/public/blocks/' | relative_url }}">
+      <div class="th-card-kicker">Visual Assets</div>
+      <h3>Danh mục 56 Block SVG</h3>
+      <p>
+        Bộ icon/block vector phẳng chia theo 8 nhóm: Compute (6), Memory (6), System (6),
+        Peripheral (9), Network (8), CS &amp; AI (8), Calculus (6), Math (7). Hỗ trợ sao chép nhanh
+        mã nhúng <span class="th-code">&lt;img&gt;</span>, <span class="th-code">&lt;use&gt;</span> và <span class="th-code">ExploreKit</span>.
+      </p>
+      <div class="th-card-meta">Xem theo nhóm →</div>
+    </a>
+
+    <a class="th-card" href="{{ '/public/blocks/#sec-skills' | relative_url }}">
+      <div class="th-card-kicker">Reusable Workflows</div>
+      <h3>7 Skills đã thu thập</h3>
+      <p>
+        Quy trình chuẩn hóa được dùng xuyên suốt các kho khóa học: kiểm soát tràn chữ &amp; toán học
+        trong Explorer, vẽ sơ đồ phần cứng phẳng, soạn bài 8 bước VI/EN, sản xuất video Manim và
+        giọng đọc TTS.
+      </p>
+      <div class="th-card-meta">Xem danh sách skills →</div>
+    </a>
+
+    <a class="th-card" href="{{ '/public/blocks/#sec-styles' | relative_url }}">
+      <div class="th-card-kicker">Design System</div>
+      <h3>Style Define chuẩn</h3>
+      <p>
+        Tổng hợp bảng màu <span class="th-code">course-theme.css</span>, bảng màu sơ đồ
+        <span class="th-code">hardware-diagram-svg</span>, hệ chữ (Typography), và 4 hộp học thuật +
+        8 hộp sư phạm trong <span class="th-code">content-boxes.css</span>.
+      </p>
+      <div class="th-card-meta">Xem bảng token &amp; hộp →</div>
+    </a>
+
+    <a class="th-card" href="{{ '/style-manager/' | relative_url }}">
+      <div class="th-card-kicker">Static Web App</div>
+      <h3>Template Style Manager</h3>
+      <p>
+        Ứng dụng web tĩnh (không cần đăng nhập, chạy trực tiếp trên Cloudflare Pages) để xem trước,
+        chỉnh sửa và xuất cấu hình Theme, Typography, Content Boxes, Explorer Light/Dark và Block SVG
+        ra CSS/JSON.
+      </p>
+      <div class="th-card-meta">Mở Style Manager →</div>
+    </a>
+  </div>
+
+  <h2 class="th-sec-title">2. Danh sách 7 Skills đang lưu trữ &amp; sử dụng</h2>
+  <table class="th-table">
+    <thead>
+      <tr>
+        <th style="width: 26%;">Skill</th>
+        <th style="width: 50%;">Vai trò chính</th>
+        <th style="width: 24%;">Phạm vi áp dụng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="th-code">course-explorer</span></td>
+        <td>Chống tràn chữ SVG (<span class="th-code">fitText()</span>), hiển thị KaTeX &amp; <span class="th-code">mathPill()</span>, hover/motion, audit tự động</td>
+        <td>Trang tương tác <span class="th-code">/explore/</span></td>
+      </tr>
+      <tr>
+        <td><span class="th-code">hardware-diagram-svg</span></td>
+        <td>Sơ đồ phần cứng &amp; kiến trúc vector phẳng (dot-grid, PCB emerald, DIMM, fan, cáp đứt nét)</td>
+        <td>Kiến trúc máy tính, Song song, OS</td>
+      </tr>
+      <tr>
+        <td><span class="th-code">soan-bai-giang</span></td>
+        <td>Quy trình sư phạm 8 bước, bài tập 5 bậc, kiểm tra LaTeX và đồng bộ song ngữ VI–EN</td>
+        <td>Toàn bộ bài giảng Jekyll</td>
+      </tr>
+      <tr>
+        <td><span class="th-code">course-manim-reel</span></td>
+        <td>Tạo reel Manim dọc 9:16 (1080×1920), chuyển động mượt, hiệu ứng sáng &amp; nhúng vào bài</td>
+        <td>Video ngắn minh họa bài học</td>
+      </tr>
+      <tr>
+        <td><span class="th-code">course-manim-voice</span></td>
+        <td>Kết hợp hoạt họa Manim nâng cao với giọng đọc tự nhiên VI/EN (Gemini TTS, loudnorm, AAC)</td>
+        <td>Reel có thuyết minh</td>
+      </tr>
+      <tr>
+        <td><span class="th-code">living-textbook-video</span></td>
+        <td>Video giải thích Toán kiểu sách giáo khoa giấy ấm (macro zoom công thức + lưới minh họa)</td>
+        <td>Giải tích, Đại số, Toán đại học</td>
+      </tr>
+      <tr>
+        <td><span class="th-code">piano-lesson-video</span></td>
+        <td>Video hướng dẫn piano chia đôi màn hình Full HD, âm thanh stereo 48kHz và PDF sheet</td>
+        <td>Khóa tự học Piano</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="th-sec-title">3. Cấu trúc tệp cốt lõi của repo template</h2>
+  <div class="th-note">
+    <strong>Đường dẫn dùng nhanh khi sao chép sang khóa học mới:</strong><br>
+    • <span class="th-code">public/blocks/</span> — 56 file SVG rời (<span class="th-code">svg/*.svg</span>), <span class="th-code">sprites.svg</span>, registry <span class="th-code">blocks.js</span> và trang tra cứu theo nhóm.<br>
+    • <span class="th-code">public/css/course-theme.css</span> &amp; <span class="th-code">public/css/content-boxes.css</span> — biến màu, typography và 12 hộp nội dung.<br>
+    • <span class="th-code">style-manager/</span> — web app tĩnh quản lý &amp; xuất CSS/JSON style token.<br>
+    • <span class="th-code">scripts/build_blocks.py</span> — script tái tạo bộ SVG block và sprite sheet.
+  </div>
+</div>
