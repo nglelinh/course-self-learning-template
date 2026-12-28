@@ -2,45 +2,28 @@
      styles, `#sidebar-checkbox` for behavior. -->
 <input type="checkbox" class="sidebar-checkbox" id="sidebar-checkbox">
 
-{% comment %}
-  Chapters come from chapter index pages (layout: page, `chapter`, `lang`).
-  Lessons come from posts with the same `lang` and `chapter`, sorted by `order`
-  (date only breaks ties). Chapter numbers may be "01" (pages) or 1 (posts): compare with `plus: 0`.
-  Optional grouping into parts: _data/course_parts.yml (see the comment in that file).
-{% endcomment %}
 {% assign current_lang = page.lang | default: site.default_lang %}
-{% comment %} Indexes are precomputed once per build by _plugins/site_indexes.rb; fall back to the full scan if absent. {% endcomment %}
-{% assign chapter_pages = site.data.chapter_pages_by_lang[current_lang] %}
-{% unless chapter_pages %}{% assign chapter_pages = site.pages | where: "lang", current_lang | where: "layout", "page" | sort: "chapter" %}{% endunless %}
-{% assign lang_posts = site.data.lang_posts_by_lang[current_lang] %}
-{% unless lang_posts %}{% assign lang_posts = site.posts | where: "lang", current_lang %}{% endunless %}
-{% assign page_chapter_key = "" %}
-{% if page.chapter %}{% assign page_chapter_key = page.chapter | plus: 0 | append: "" %}{% endif %}
 
-<!-- Toggleable sidebar -->
+<!-- Toggleable sidebar (Template Hub: Blocks, Collected Skills & Style Definitions) -->
 <div class="sidebar" id="sidebar">
   <div class="sidebar-close-row"><label for="sidebar-checkbox" class="sidebar-close" role="button" tabindex="0" title="{% if page.lang == 'en' %}Close menu{% else %}Đóng menu{% endif %}" aria-label="{% if page.lang == 'en' %}Close menu{% else %}Đóng menu{% endif %}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></label></div>
   <div class="sidebar-item">
     <p>{% if page.lang %}{{ site.t[page.lang].description }}{% else %}{{ site.description }}{% endif %}</p>
   </div>
 
-  <nav class="sidebar-nav" aria-label="{% t chapters %}">
+  <nav class="sidebar-nav" aria-label="{% if current_lang == 'en' %}Template Assets{% else %}Tài nguyên Template{% endif %}">
     <a class="sidebar-nav-item{% if page.title == 'Home' %} active{% endif %}" href="{{ '/' | absolute_url }}">
       <span class="sidebar-nav-label">{% t home %}</span>
-    </a>
-    <a class="sidebar-nav-item{% if page.url contains '/explore/' %} active{% endif %}" href="{{ '/explore/' | relative_url }}{% if current_lang == 'en' %}?lang=en{% endif %}">
-      <span class="sidebar-nav-label">{% if current_lang == 'en' %}Interactive Explorer{% else %}Khám phá tương tác{% endif %}</span>
     </a>
     <a class="sidebar-nav-item{% if page.url contains '/public/blocks/' %} active{% endif %}" href="{{ '/public/blocks/' | relative_url }}">
       <span class="sidebar-nav-label">{% if current_lang == 'en' %}SVG Block Assets (56){% else %}Danh mục Block SVG (56){% endif %}</span>
     </a>
-
-    <div class="sidebar-section">
-      <h4 class="sidebar-section-heading">{% t chapters %}</h4>
-
-      {% assign chapters_cache = site.data.chapter_sidebar_html[current_lang] %}
-      {% if page_chapter_key == "" and chapters_cache %}{{ chapters_cache }}{% else %}{% include sidebar-chapters.html %}{% endif %}
-    </div>
+    <a class="sidebar-nav-item" href="{{ '/public/blocks/#sec-skills' | relative_url }}">
+      <span class="sidebar-nav-label">{% if current_lang == 'en' %}Collected Skills (7){% else %}Skills đã thu thập (7){% endif %}</span>
+    </a>
+    <a class="sidebar-nav-item" href="{{ '/public/blocks/#sec-styles' | relative_url }}">
+      <span class="sidebar-nav-label">{% if current_lang == 'en' %}Style Definitions{% else %}Style Define chuẩn{% endif %}</span>
+    </a>
 
   {% include mezon-clan.html %}
   </nav>
