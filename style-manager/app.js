@@ -1,5 +1,5 @@
 /* Template Style Manager — No-login static Cloudflare Pages app
- * Manages all style tokens, content boxes, Explorer themes, and 56 SVG blocks
+ * Manages all style tokens, content boxes, Explorer themes, and 110 SVG blocks
  * for nglelinh/course-self-learning-template.
  */
 (function () {
@@ -146,9 +146,11 @@
     system: "System & Power",
     peripheral: "Peripherals & I/O",
     network: "Network & Cloud",
-    cs: "CS, AI & Security",
-    calculus: "Giải tích (Calculus)",
-    math: "Toán ĐH (Algebra/Math)"
+    cs: "CS & Security",
+    ai: "AI & Deep Learning",
+    calculus: "Giải tích & ODE/PDE",
+    math: "Đại số, Tô-pô & Tối ưu",
+    stats: "Xác suất & Thống kê"
   };
 
   /* ==================== 2. STATE MANAGEMENT ==================== */
@@ -601,7 +603,7 @@
     pv.style.setProperty("--ex-dot", explorerMode === "light" ? "rgba(15,23,42,0.12)" : "rgba(226,232,240,0.09)");
   }
 
-  /* ==================== 8. SECTION 5: 56 SVG BLOCKS ==================== */
+  /* ==================== 8. SECTION 5: 110 SVG BLOCKS ==================== */
   function getBlocksList() {
     if (window.CourseBlocks && Array.isArray(window.CourseBlocks.CATALOG)) {
       return window.CourseBlocks.CATALOG;

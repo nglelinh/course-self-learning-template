@@ -322,10 +322,10 @@
     <section class="hero">
       <div>
         <h1>Block Assets, Skills &amp; Style Definitions</h1>
-        <p>Trang tổng hợp tập trung của <code>course-self-learning-template</code>: <strong>56 Block SVG</strong> chia theo 8 nhóm entity, <strong>7 Skill</strong> đã thu thập &amp; sử dụng, và toàn bộ <strong>Style Define</strong> chuẩn.</p>
+        <p>Trang tổng hợp tập trung của <code>course-self-learning-template</code>: <strong>110 Block SVG</strong> chia theo 10 nhóm entity, <strong>7 Skill</strong> đã thu thập &amp; sử dụng, và toàn bộ <strong>Style Define</strong> chuẩn.</p>
       </div>
       <div class="top-jump">
-        <a class="btn" href="#catalog-root">🧩 56 Blocks</a>
+        <a class="btn" href="#catalog-root">🧩 110 Blocks</a>
         <a class="btn" href="#sec-skills">🛠️ 7 Skills</a>
         <a class="btn" href="#sec-styles">🎨 Style Define</a>
       </div>
@@ -371,14 +371,16 @@
   <script src="blocks.js"></script>
   <script>
     const GROUPS = [
-      { id: "compute", icon: "⚙️", vi: "Xử lý & Tính toán (Compute)", en: "Compute", desc: "CPU, GPU, ALU, Control Unit, tập thanh ghi và Tensor Core cho Kiến trúc Máy tính & Song song." },
-      { id: "memory", icon: "💾", vi: "Bộ nhớ & Lưu trữ (Memory & Storage)", en: "Memory & Storage", desc: "RAM DIMM, Cache L1/L2/L3, HBM/VRAM, SSD NVMe, HDD cơ khí và băng từ." },
-      { id: "system", icon: "🖥️", vi: "Hệ thống, Bo mạch & Nguồn (System)", en: "System & Board", desc: "Thùng máy, bo mạch chủ PCB xanh ngọc, PSU, quạt tản nhiệt, cổng I/O và đồng hồ xung." },
-      { id: "peripheral", icon: "🖱️", vi: "Thiết bị ngoại vi (Peripherals)", en: "Peripherals", desc: "Màn hình, bàn phím, chuột, webcam, loa, micro, máy in, tay cầm và joystick." },
-      { id: "network", icon: "🌐", vi: "Mạng, Cloud & Dịch vụ (Network & Cloud)", en: "Network & Cloud", desc: "Router, switch, rack máy chủ, đám mây, API Gateway, load balancer, container pod và gói tin." },
-      { id: "cs", icon: "🧠", vi: "Khoa học Máy tính, AI & Bảo mật (CS, AI & Security)", en: "CS, AI & Security", desc: "Cơ sở dữ liệu, cây nhị phân, đồ thị, bảng băm, stack/queue, máy trạng thái, mạng nơ-ron và mật mã." },
-      { id: "calculus", icon: "∫", vi: "Giải tích (Calculus)", en: "Calculus", desc: "Giới hạn ε–δ, tiếp tuyến đạo hàm, tích phân Riemann, chuỗi Taylor, trường vector và biên Stokes." },
-      { id: "math", icon: "📐", vi: "Đại số & Toán đại học (Algebra & Math)", en: "Algebra & Math", desc: "Ma trận, không gian vector, trị riêng, phân phối chuẩn Gauss, biểu đồ Venn, đa tạp và tối ưu hóa." }
+      { id: "compute", icon: "⚙️", vi: "Xử lý & Tính toán (Compute)", en: "Compute", desc: "CPU, GPU, ALU, CU, thanh ghi, Tensor Core, NPU/TPU, FPGA, đường ống 5 tầng, SIMD, Branch Predictor và MMU/TLB." },
+      { id: "memory", icon: "💾", vi: "Bộ nhớ & Lưu trữ (Memory & Storage)", en: "Memory & Storage", desc: "RAM DIMM, Cache, HBM, SSD NVMe, HDD, ROM/BIOS, Bộ nhớ ảo, Tháp phân cấp, Inode, Swap, DMA và Băng từ." },
+      { id: "system", icon: "🖥️", vi: "Hệ thống, Bo mạch & Hệ điều hành (System & OS)", en: "System & OS", desc: "Bo mạch chủ PCB, Thùng máy, PSU, Quạt tản nhiệt, I/O, PCIe, Xung nhịp, Nhân OS, Tiến trình/Luồng, Bộ lập lịch, Mutex và Trình biên dịch." },
+      { id: "peripheral", icon: "🖱️", vi: "Thiết bị ngoại vi & IoT (Peripherals)", en: "Peripherals", desc: "Màn hình, bàn phím, chuột, webcam, loa, micro, máy in, tay cầm, joystick, USB-C Hub, cảm biến IoT và kính VR/XR." },
+      { id: "network", icon: "🌐", vi: "Mạng, Cloud & Hệ phân tán (Network & Cloud)", en: "Network & Cloud", desc: "Server node, Switch, Rack, Cloud, Database, API Gateway, Container Pod, Load Balancer, Router, Firewall, Message Queue và CDN Edge." },
+      { id: "cs", icon: "🔐", vi: "Khoa học Máy tính & Bảo mật (CS & Security)", en: "CS & Security", desc: "Cây nhị phân, Đồ thị, Bảng băm, Stack/Queue, Danh sách liên kết, Máy trạng thái FSM, Heap, Cây Merkle và Mật mã khóa công khai." },
+      { id: "ai", icon: "🧠", vi: "Trí tuệ Nhân tạo & Học sâu (AI & Deep Learning)", en: "AI & Deep Learning", desc: "Mạng nơ-ron, Khối Transformer, Ma trận Attention, Tích chập CNN, Diffusion, Học Tăng cường RL, Embedding, RAG, Mặt mất mát và Cắt tỉa." },
+      { id: "calculus", icon: "∫", vi: "Giải tích & Phương trình Vi phân (Calculus & ODE/PDE)", en: "Calculus & ODE/PDE", desc: "Giới hạn ε–δ, Tiếp tuyến đạo hàm, Tích phân Riemann, Chuỗi Taylor, Trường vector, Biên Stokes, Fourier, Mặt phẳng pha ODE, PDE nhiệt và Mặt phẳng phức." },
+      { id: "math", icon: "📐", vi: "Đại số, Tô-pô & Tối ưu (Algebra, Topology & Opt)", en: "Algebra & Math", desc: "Ma trận, Không gian vector, Trị riêng, Phân rã SVD, Tích vô hướng/Chiếu trực giao, Biểu đồ Venn, Đa tạp Torus, Tập lồi, Tối ưu hóa và Số học Mô-đun." },
+      { id: "stats", icon: "📊", vi: "Xác suất, Thống kê & Bayes (Probability & Stats)", en: "Probability & Stats", desc: "Phân phối chuẩn Gauss, Cập nhật Bayes, Xích Markov, Monte Carlo, Quá trình Gauss GP, Hồi quy tuyến tính, Ma trận nhầm lẫn, Entropy/KL, Box Plot và Kiểm định p-value." }
     ];
 
     const SKILLS = [
