@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Style Manager — Course Self-Learning Template</title>
+  <link rel="icon" href="../public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Template Style Manager</span>
+      </div>
+      <span class="repo-badge">course-self-learning-template</span>
+    </div>
+    <div class="topbar-right">
+      <label class="search-wrap" aria-label="Tìm nhanh style element">
+        <input id="global-search" type="search" placeholder="Tìm nhanh màu, hộp, font, block SVG..." autocomplete="off">
+      </label>
+      <span id="changed-badge" class="changed-badge" hidden>0 thay đổi</span>
+      <button id="btn-export-quick" class="btn btn-primary" type="button">Xuất CSS</button>
+      <button id="btn-reset-all" class="btn btn-ghost" type="button" title="Khôi phục toàn bộ giá trị mặc định">Mặc định</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Danh mục quản lý style">
+      <div class="nav-group-label">QUẢN LÝ THEO MỤC</div>
+      <button class="nav-item active" data-section="theme" type="button">
+        <span class="nav-icon">🎨</span>
+        <span class="nav-text"><strong>Màu sắc &amp; Theme</strong><small>course-theme.css</small></span>
+      </button>
+      <button class="nav-item" data-section="typography" type="button">
+        <span class="nav-icon">🔤</span>
+        <span class="nav-text"><strong>Kiểu chữ &amp; Bố cục</strong><small>textbook.css · KaTeX</small></span>
+      </button>
+      <button class="nav-item" data-section="boxes" type="button">
+        <span class="nav-icon">📦</span>
+        <span class="nav-text"><strong>Hộp Sư phạm &amp; Định lý</strong><small>12 hộp · content-boxes.css</small></span>
+      </button>
+      <button class="nav-item" data-section="explorer" type="button">
+        <span class="nav-icon">🧭</span>
+        <span class="nav-text"><strong>Giao diện Explorer</strong><small>explore.css · Sáng/Tối</small></span>
+      </button>
+      <button class="nav-item" data-section="blocks" type="button">
+        <span class="nav-icon">🧩</span>
+        <span class="nav-text"><strong>Thư viện 56 Block SVG</strong><small>public/blocks/</small></span>
+      </button>
+      <button class="nav-item" data-section="export" type="button">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-text"><strong>Xuất CSS &amp; Cloudflare</strong><small>Copy · Tải · JSON</small></span>
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="status-note">Lưu tự động trên trình duyệt (không cần đăng nhập).</div>
+        <div class="quick-links">
+          <a href="../explore/index.html" target="_blank" rel="noopener">Mở /explore/ ↗</a>
+          <a href="../public/blocks/index.html" target="_blank" rel="noopener">Catalog Block ↗</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" class="main-content">
+      <!-- 1. THEME & COLORS -->
+      <section class="panel active" id="sec-theme">
+        <div class="panel-head">
+          <div>
+            <h1>Màu sắc &amp; Theme chính</h1>
+            <p>Quản lý toàn bộ biến màu <code>--course-*</code> trong <code>public/css/course-theme.css</code>.</p>
+          </div>
+          <div class="preset-bar" id="theme-presets"></div>
+        </div>
+
+        <div class="split-layout">
+          <div class="controls-col" id="theme-controls"></div>
+          <div class="preview-col">
+            <div class="preview-card sticky-preview">
+              <div class="preview-label">Xem trước trực tiếp — Trang bài giảng</div>
+              <div class="mini-course" id="preview-course">
+                <aside class="mc-sidebar">
+                  <div class="mc-brand">Self-Learning</div>
+                  <div class="mc-nav-item active">00. Giới thiệu</div>
+                  <div class="mc-nav-item">01. Nền tảng</div>
+                  <div class="mc-nav-item">02. Cấu trúc cốt lõi</div>
+                  <div class="mc-nav-item">🧭 Khám phá (/explore/)</div>
+                </aside>
+                <div class="mc-body">
+                  <div class="mc-kicker">CHƯƠNG 01 · TỔNG QUAN</div>
+                  <h2 class="mc-h1">Kiến trúc bài giảng chuẩn</h2>
+                  <p class="mc-p">Văn bản chính dùng bảng màu tương phản cao, kết hợp <a href="#sec-theme" class="mc-link">liên kết điểm nhấn</a> và đường kẻ phân tách gọn gàng.</p>
+                  <div class="mc-quote">“Trực quan hóa cấu trúc trước khi đi vào chứng minh chi tiết.”</div>
+                  <div class="mc-meta">Cập nhật theo biến <code>--course-*</code></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TYPOGRAPHY & LAYOUT -->
+      <section class="panel" id="sec-typography">
+        <div class="panel-head">
+          <div>
+            <h1>Kiểu chữ &amp; Bố cục đọc</h1>
+            <p>Điều chỉnh font chữ, cỡ chữ, giãn dòng và độ rộng khung đọc trong <code>course-theme.css</code> &amp; <code>textbook.css</code>.</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="controls-col" id="typo-controls"></div>
+          <div class="preview-col">
+            <div class="preview-card sticky-preview">
+              <div class="preview-label">Xem trước trực tiếp — Kiểu chữ &amp; Công thức Toán</div>
+              <article class="typo-preview" id="preview-typo">
+                <div class="tp-chapter">CHAPTER 01 · FOUNDATIONS</div>
+                <h1 class="tp-h1">1.1 Định lý Stokes tổng quát</h1>
+                <p class="tp-p">Mọi công thức tích phân kinh điển của Giải tích (Newton–Leibniz, Green, Gauss–Ostrogradsky) đều là trường hợp riêng của cùng một nguyên lý hình học:</p>
+                <div class="tp-math">$$\int_{\partial\Omega} \omega = \int_{\Omega} d\omega$$</div>
+                <h2 class="tp-h2">1.2 Mã nguồn minh họa</h2>
+                <p class="tp-p">Độ phức tạp tra cứu cây cân bằng là $O(\log n)$ với mã inline <code>ExploreKit.fitText(svg, label, x, y, maxW)</code>.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CONTENT BOXES -->
+      <section class="panel" id="sec-boxes">
+        <div class="panel-head">
+          <div>
+            <h1>Hộp Sư phạm &amp; Khối Định lý</h1>
+            <p>Quản lý màu nền, viền trái, bo góc và sao chép nhanh mã Markdown cho toàn bộ 12 khối trong <code>public/css/content-boxes.css</code>.</p>
+          </div>
+          <div class="inline-controls">
+            <label class="range-chip">
+              <span>Bo góc</span>
+              <input id="box-radius" type="range" min="0" max="16" step="1" value="8">
+              <strong id="box-radius-val">8px</strong>
+            </label>
+            <label class="range-chip">
+              <span>Viền trái</span>
+              <input id="box-border-w" type="range" min="2" max="8" step="1" value="4">
+              <strong id="box-border-w-val">4px</strong>
+            </label>
+          </div>
+        </div>
+
+        <div class="sub-heading">Khối Học thuật Chuẩn Giáo trình (4 khối)</div>
+        <div class="boxes-grid" id="academic-boxes-grid"></div>
+
+        <div class="sub-heading">Hộp Nội dung Sư phạm (8 hộp)</div>
+        <div class="boxes-grid" id="content-boxes-grid"></div>
+      </section>
+
+      <!-- 4. EXPLORER STYLES -->
+      <section class="panel" id="sec-explorer">
+        <div class="panel-head">
+          <div>
+            <h1>Giao diện Explorer (<code>/explore/explore.css</code>)</h1>
+            <p>Tùy chỉnh màu Sáng/Tối cho sân khấu SVG 960×620, hiệu ứng hover <code>.clickable</code>, nhịp sáng <code>.ek-active</code> và dây nối <code>.ek-flow</code>.</p>
+          </div>
+          <div class="seg-control" role="group" aria-label="Chế độ xem Explorer">
+            <button class="seg-btn active" data-ex-mode="light" type="button">☀️ Sáng (Light)</button>
+            <button class="seg-btn" data-ex-mode="dark" type="button">🌙 Tối (Dark)</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="controls-col" id="explorer-controls"></div>
+          <div class="preview-col">
+            <div class="preview-card sticky-preview">
+              <div class="preview-label-row">
+                <span class="preview-label">Xem trước trực tiếp — Sân khấu Explorer</span>
+                <button id="btn-toggle-step" class="btn btn-sm" type="button">▶ Thử hiệu ứng bước (.ek-active)</button>
+              </div>
+              <div class="ex-stage-wrap" id="preview-explorer" data-ex-theme="light">
+                <div class="ex-topbar-mini">
+                  <span class="ex-dot"></span>
+                  <strong>Course Explorer</strong>
+                  <span class="ex-crumb">Tổng quan / Hệ thống</span>
+                </div>
+                <svg viewBox="0 0 520 270" class="ex-svg-mini" aria-label="Xem trước sân khấu Explorer">
+                  <defs>
+                    <pattern id="sm-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                      <circle cx="2" cy="2" r="1.1" fill="var(--ex-dot)"></circle>
+                    </pattern>
+                  </defs>
+                  <rect x="0" y="0" width="520" height="270" rx="12" fill="var(--ex-svg-bg)"></rect>
+                  <rect x="0" y="0" width="520" height="270" rx="12" fill="url(#sm-dots)"></rect>
+
+                  <g class="ex-demo-card ex-clickable" id="ex-card-1">
+                    <rect class="ex-card-bg" x="24" y="28" width="196" height="156" rx="12" fill="var(--ex-surface)" stroke="var(--ex-border)" stroke-width="1.8"></rect>
+                    <rect x="24" y="28" width="196" height="5" rx="2.5" fill="var(--ex-accent-bright)"></rect>
+                    <rect class="ex-zoom-pill" x="188" y="38" width="22" height="18" rx="5" fill="var(--ex-accent-soft)" stroke="var(--ex-accent-bright)" stroke-width="1"></rect>
+                    <text class="ex-zoom-txt" x="199" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ex-accent)">↗</text>
+                    <text x="38" y="54" font-size="10" font-weight="700" fill="var(--ex-accent)" font-family="monospace">HARDWARE</text>
+                    <text x="38" y="76" font-size="14" font-weight="700" fill="var(--ex-ink)">CPU &amp; Cache</text>
+                    <rect x="38" y="90" width="168" height="44" rx="8" fill="var(--ex-svg-chip)"></rect>
+                    <text x="122" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ex-svg-chip-text)">ALU · CU · L1</text>
+                    <rect x="38" y="146" width="168" height="24" rx="6" fill="var(--ex-accent-soft)" stroke="var(--ex-accent-bright)" stroke-width="1"></rect>
+                    <text x="122" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ex-accent)" font-family="Georgia, serif">T = N · CPI · T_clk</text>
+                  </g>
+
+                  <line x1="224" y1="106" x2="294" y2="106" stroke="var(--ex-wire-on)" stroke-width="2.6" class="ex-flow-line"></line>
+                  <polygon points="296,106 286,101 286,111" fill="var(--ex-wire-on)"></polygon>
+
+                  <g class="ex-demo-card ex-clickable" id="ex-card-2">
+                    <rect class="ex-card-bg" x="300" y="28" width="196" height="156" rx="12" fill="var(--ex-surface)" stroke="var(--ex-border)" stroke-width="1.8"></rect>
+                    <rect x="300" y="28" width="196" height="5" rx="2.5" fill="var(--ex-blue)"></rect>
+                    <rect class="ex-zoom-pill" x="464" y="38" width="22" height="18" rx="5" fill="var(--ex-accent-soft)" stroke="var(--ex-accent-bright)" stroke-width="1"></rect>
+                    <text class="ex-zoom-txt" x="475" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ex-accent)">↗</text>
+                    <text x="314" y="54" font-size="10" font-weight="700" fill="var(--ex-blue)" font-family="monospace">BOARD / GPU</text>
+                    <text x="314" y="76" font-size="14" font-weight="700" fill="var(--ex-ink)">Motherboard</text>
+                    <rect x="314" y="90" width="168" height="44" rx="8" fill="var(--ex-svg-board)"></rect>
+                    <text x="398" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">PCIe x16 · HBM</text>
+                    <rect x="314" y="146" width="168" height="24" rx="6" fill="var(--ex-accent-soft)" stroke="var(--ex-accent-bright)" stroke-width="1"></rect>
+                    <text x="398" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ex-accent)" font-family="Georgia, serif">∫∂Ω ω = ∫Ω dω</text>
+                  </g>
+
+                  <text x="260" y="232" text-anchor="middle" font-size="11.5" fill="var(--ex-ink-2)">Di chuột vào 2 thẻ trên để xem hiệu ứng hover (.clickable)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 56 SVG BLOCKS LIBRARY -->
+      <section class="panel" id="sec-blocks">
+        <div class="panel-head">
+          <div>
+            <h1>Thư viện 56 Block SVG (<code>public/blocks/</code>)</h1>
+            <p>Tra cứu theo nhóm lĩnh vực, xem kích thước gốc và sao chép nhanh mã gọi cho <code>ExploreKit</code> hoặc Markdown.</p>
+          </div>
+          <span class="count-pill" id="blocks-count">56 blocks</span>
+        </div>
+
+        <div class="filter-bar" id="blocks-filters"></div>
+        <div class="blocks-grid" id="blocks-grid"></div>
+      </section>
+
+      <!-- 6. EXPORT CSS & CLOUDFLARE -->
+      <section class="panel" id="sec-export">
+        <div class="panel-head">
+          <div>
+            <h1>Xuất CSS Override &amp; Deploy Cloudflare Pages</h1>
+            <p>Sao chép hoặc tải xuống bộ CSS đã tùy chỉnh để dán vào repo template, hoặc xuất JSON dự phòng.</p>
+          </div>
+          <div class="inline-controls">
+            <label class="toggle-chip">
+              <input id="export-only-changed" type="checkbox" checked>
+              <span>Chỉ xuất mục đã thay đổi</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="export-actions">
+          <button id="btn-copy-css" class="btn btn-primary" type="button">📋 Copy CSS</button>
+          <button id="btn-download-css" class="btn" type="button">⬇️ Tải template-styles.css</button>
+          <button id="btn-export-json" class="btn" type="button">💾 Xuất cấu hình JSON</button>
+          <label class="btn" for="input-import-json">📂 Nhập JSON<input id="input-import-json" type="file" accept="application/json" hidden></label>
+        </div>
+
+        <pre class="code-output"><code id="css-output"></code></pre>
+
+        <div class="cf-card">
+          <h2>Deploy nhanh lên Cloudflare Pages (0 bước build, không cần đăng nhập)</h2>
+          <ol>
+            <li>Trong <strong>Cloudflare Dashboard → Workers &amp; Pages → Create → Pages → Connect to Git</strong>, chọn repo <code>nglelinh/course-self-learning-template</code>.</li>
+            <li>Để <strong>Build command</strong> trống và đặt <strong>Build output directory</strong> là <code>style-manager</code> (hoặc giữ nguyên build Jekyll cả repo và truy cập tại <code>https://&lt;domain&gt;.pages.dev/style-manager/</code>).</li>
+            <li>Bấm <strong>Save and Deploy</strong> — app chạy 100% tĩnh, tự động lấy SVG từ <code>../public/blocks/</code> (và tự dự phòng sang GitHub Raw nếu deploy tách riêng thư mục <code>style-manager/</code>).</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../public/blocks/blocks.js"></script>
+  <script>if(!window.CourseBlocks){document.write('<script src="blocks-fallback.js"><\/script>');}</script>
+  <script src="app.js"></script>
+</body>
+</html>
