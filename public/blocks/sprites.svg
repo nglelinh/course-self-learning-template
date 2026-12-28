@@ -1,0 +1,481 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="blk-cpu" viewBox="0 0 160 160">
+<rect x="34" y="8" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="46" y="8" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="58" y="8" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="70" y="8" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="82" y="8" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="94" y="8" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="106" y="8" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="118" y="8" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="34" y="146" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="46" y="146" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="58" y="146" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="70" y="146" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="82" y="146" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="94" y="146" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="106" y="146" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="118" y="146" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="8" y="34" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="8" y="46" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="8" y="58" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="8" y="70" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="8" y="82" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="8" y="94" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="8" y="106" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="8" y="118" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="146" y="34" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="146" y="46" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="146" y="58" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="146" y="70" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="146" y="82" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="146" y="94" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="146" y="106" width="6" height="4" rx="1" fill="#C99A3C"/><rect x="146" y="118" width="6" height="4" rx="1" fill="#C99A3C"/>
+      <rect x="16" y="16" width="128" height="128" rx="16" fill="#1E293B" stroke="#10B981" stroke-width="2.5"/>
+      <rect x="30" y="30" width="100" height="100" rx="10" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+      <rect x="38" y="38" width="38" height="38" rx="6" fill="#334155" stroke="#10B981" stroke-width="1.4"/>
+      <rect x="84" y="38" width="38" height="38" rx="6" fill="#334155" stroke="#2563EB" stroke-width="1.4"/>
+      <rect x="38" y="84" width="84" height="38" rx="6" fill="#334155" stroke="#D97706" stroke-width="1.4"/>
+      <text x="57" y="61" text-anchor="middle" fill="#34D399" font-size="11" font-weight="700" font-family="ui-monospace,monospace">ALU</text>
+      <text x="103" y="61" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="700" font-family="ui-monospace,monospace">CU</text>
+      <text x="80" y="107" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L1/L2 CACHE</text>
+  </symbol>
+  <symbol id="blk-gpu" viewBox="0 0 280 120">
+<rect x="6" y="20" width="8" height="84" rx="2" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+      <rect x="14" y="14" width="256" height="84" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="40" y="98" width="110" height="10" rx="2" fill="#C99A3C"/>
+      <rect x="160" y="98" width="40" height="10" rx="2" fill="#C99A3C"/>
+      
+    <circle cx="68" cy="56" r="26" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="68" cy="56" r="19.8" fill="#0F172A" opacity="0.35"/>
+    <g fill="#475569" transform="translate(68,56)">
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="5.2" fill="#CBD5E1"/>
+    </g>
+    <circle cx="212" cy="56" r="26" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="212" cy="56" r="19.8" fill="#0F172A" opacity="0.35"/>
+    <g fill="#475569" transform="translate(212,56)">
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-10.9" rx="4.7" ry="8.3" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="5.2" fill="#CBD5E1"/>
+    </g>
+      <text x="140" y="52" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="700" font-family="system-ui,sans-serif">GPU</text>
+      <text x="140" y="70" text-anchor="middle" fill="#93C5FD" font-size="10.5" font-weight="600" font-family="ui-monospace,monospace">SM · HBM</text>
+  </symbol>
+  <symbol id="blk-alu" viewBox="0 0 160 140">
+<path d="M 18 22 L 66 22 L 80 54 L 94 22 L 142 22 L 116 118 L 44 118 Z" fill="#1E293B" stroke="#10B981" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="80" y="88" text-anchor="middle" fill="#F8FAFC" font-size="20" font-weight="800" font-family="ui-monospace,monospace">ALU</text>
+      <text x="80" y="106" text-anchor="middle" fill="#34D399" font-size="10" font-family="ui-monospace,monospace">+ − × &amp; | ⊕</text>
+      <line x1="42" y1="6" x2="42" y2="22" stroke="#2563EB" stroke-width="2.5"/>
+      <line x1="118" y1="6" x2="118" y2="22" stroke="#2563EB" stroke-width="2.5"/>
+      <line x1="80" y1="118" x2="80" y2="134" stroke="#10B981" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="blk-control-unit" viewBox="0 0 160 120">
+<rect x="12" y="14" width="136" height="92" rx="14" fill="#1E293B" stroke="#D97706" stroke-width="2.5"/>
+      <text x="80" y="44" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="700" font-family="system-ui,sans-serif">CONTROL UNIT</text>
+      <rect x="26" y="56" width="32" height="16" rx="4" fill="#334155"/><text x="42" y="68" text-anchor="middle" fill="#FDE68A" font-size="9" font-family="ui-monospace,monospace">IF</text>
+      <rect x="64" y="56" width="32" height="16" rx="4" fill="#334155"/><text x="80" y="68" text-anchor="middle" fill="#FDE68A" font-size="9" font-family="ui-monospace,monospace">ID</text>
+      <rect x="102" y="56" width="32" height="16" rx="4" fill="#334155"/><text x="118" y="68" text-anchor="middle" fill="#FDE68A" font-size="9" font-family="ui-monospace,monospace">EX</text>
+      <text x="80" y="92" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="ui-monospace,monospace">FSM · Decode · Clock</text>
+  </symbol>
+  <symbol id="blk-registers" viewBox="0 0 160 120">
+<rect x="14" y="12" width="132" height="96" rx="12" fill="#1E293B" stroke="#2563EB" stroke-width="2.2"/>
+      <rect x="26" y="24" width="108" height="16" rx="4" fill="#334155" stroke="#93C5FD" stroke-width="1"/>
+      <rect x="26" y="46" width="108" height="16" rx="4" fill="#334155" stroke="#93C5FD" stroke-width="1"/>
+      <rect x="26" y="68" width="108" height="16" rx="4" fill="#334155" stroke="#10B981" stroke-width="1.2"/>
+      <text x="34" y="36" fill="#F8FAFC" font-size="10" font-family="ui-monospace,monospace">R0  0x004F1A</text>
+      <text x="34" y="58" fill="#F8FAFC" font-size="10" font-family="ui-monospace,monospace">R1  0x7FFF08</text>
+      <text x="34" y="80" fill="#34D399" font-size="10" font-family="ui-monospace,monospace">PC  0x001024</text>
+      <text x="80" y="100" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="ui-monospace,monospace">~1 cycle · SRAM</text>
+  </symbol>
+  <symbol id="blk-tensor-core" viewBox="0 0 160 140">
+<rect x="14" y="14" width="132" height="112" rx="14" fill="#1E293B" stroke="#7C3AED" stroke-width="2.5"/>
+      <g transform="translate(30,28)">
+        <rect x="0" y="0" width="20" height="13" rx="3" fill="#7C3AED" opacity="0.85"/><rect x="26" y="0" width="20" height="13" rx="3" fill="#10B981" opacity="0.85"/><rect x="52" y="0" width="20" height="13" rx="3" fill="#7C3AED" opacity="0.85"/><rect x="78" y="0" width="20" height="13" rx="3" fill="#10B981" opacity="0.85"/><rect x="0" y="18" width="20" height="13" rx="3" fill="#10B981" opacity="0.85"/><rect x="26" y="18" width="20" height="13" rx="3" fill="#7C3AED" opacity="0.85"/><rect x="52" y="18" width="20" height="13" rx="3" fill="#10B981" opacity="0.85"/><rect x="78" y="18" width="20" height="13" rx="3" fill="#7C3AED" opacity="0.85"/><rect x="0" y="36" width="20" height="13" rx="3" fill="#7C3AED" opacity="0.85"/><rect x="26" y="36" width="20" height="13" rx="3" fill="#10B981" opacity="0.85"/><rect x="52" y="36" width="20" height="13" rx="3" fill="#7C3AED" opacity="0.85"/><rect x="78" y="36" width="20" height="13" rx="3" fill="#10B981" opacity="0.85"/><rect x="0" y="54" width="20" height="13" rx="3" fill="#10B981" opacity="0.85"/><rect x="26" y="54" width="20" height="13" rx="3" fill="#7C3AED" opacity="0.85"/><rect x="52" y="54" width="20" height="13" rx="3" fill="#10B981" opacity="0.85"/><rect x="78" y="54" width="20" height="13" rx="3" fill="#7C3AED" opacity="0.85"/>
+      </g>
+      <text x="80" y="114" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">D = A×B + C</text>
+  </symbol>
+  <symbol id="blk-ram" viewBox="0 0 140 160">
+<rect x="14" y="12" width="112" height="136" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="26" y="24" width="16" height="112" rx="4" fill="#10B981"/>
+      <rect x="50" y="24" width="16" height="112" rx="4" fill="#10B981" opacity="0.85"/>
+      <rect x="74" y="24" width="16" height="112" rx="4" fill="#10B981" opacity="0.72"/>
+      <rect x="98" y="24" width="16" height="112" rx="4" fill="#10B981" opacity="0.60"/>
+  </symbol>
+  <symbol id="blk-cache" viewBox="0 0 160 130">
+<rect x="12" y="12" width="136" height="106" rx="14" fill="#1E293B" stroke="#D97706" stroke-width="2.2"/>
+      <rect x="26" y="24" width="108" height="22" rx="5" fill="#10B981" opacity="0.9"/>
+      <rect x="26" y="54" width="108" height="22" rx="5" fill="#2563EB" opacity="0.85"/>
+      <rect x="26" y="84" width="108" height="22" rx="5" fill="#7C3AED" opacity="0.8"/>
+      <text x="80" y="39" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L1 · 64 KB · 4cy</text>
+      <text x="80" y="69" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L2 · 1 MB · 12cy</text>
+      <text x="80" y="99" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="ui-monospace,monospace">L3 · 32 MB · 40cy</text>
+  </symbol>
+  <symbol id="blk-hbm" viewBox="0 0 140 140">
+<rect x="18" y="96" width="104" height="26" rx="6" fill="#0F172A" stroke="#D97706" stroke-width="2"/>
+      <rect x="24" y="74" width="92" height="18" rx="4" fill="#1E293B" stroke="#10B981" stroke-width="1.8"/>
+      <rect x="24" y="52" width="92" height="18" rx="4" fill="#1E293B" stroke="#10B981" stroke-width="1.8"/>
+      <rect x="24" y="30" width="92" height="18" rx="4" fill="#1E293B" stroke="#10B981" stroke-width="1.8"/>
+      <line x1="46" y1="30" x2="46" y2="96" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <line x1="70" y1="30" x2="70" y2="96" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <line x1="94" y1="30" x2="94" y2="96" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="70" y="113" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="ui-monospace,monospace">HBM3 · TSV</text>
+  </symbol>
+  <symbol id="blk-ssd" viewBox="0 0 200 100">
+<rect x="12" y="18" width="176" height="64" rx="10" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="12" y="34" width="10" height="32" rx="2" fill="#C99A3C"/>
+      <rect x="34" y="28" width="38" height="44" rx="5" fill="#334155" stroke="#10B981" stroke-width="1.5"/>
+      <rect x="82" y="28" width="38" height="44" rx="5" fill="#334155" stroke="#10B981" stroke-width="1.5"/>
+      <rect x="130" y="28" width="44" height="44" rx="5" fill="#0F172A" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="53" y="54" text-anchor="middle" fill="#34D399" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">NAND</text>
+      <text x="101" y="54" text-anchor="middle" fill="#34D399" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">NAND</text>
+      <text x="152" y="54" text-anchor="middle" fill="#93C5FD" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">NVMe</text>
+  </symbol>
+  <symbol id="blk-hdd" viewBox="0 0 160 140">
+<rect x="18" y="12" width="124" height="116" rx="14" fill="#F8FAFC" stroke="#64748B" stroke-width="2.2"/>
+      <circle cx="80" cy="64" r="38" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+      <circle cx="80" cy="64" r="12" fill="#1E293B"/>
+      <path d="M 46 112 L 74 74" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="46" cy="112" r="7" fill="#475569"/>
+  </symbol>
+  <symbol id="blk-rom-bios" viewBox="0 0 140 100">
+<rect x="32" y="12" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="46" y="12" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="60" y="12" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="74" y="12" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="88" y="12" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="102" y="12" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="32" y="82" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="46" y="82" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="60" y="82" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="74" y="82" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="88" y="82" width="4" height="6" rx="1" fill="#C99A3C"/><rect x="102" y="82" width="4" height="6" rx="1" fill="#C99A3C"/>
+      <rect x="20" y="18" width="100" height="64" rx="8" fill="#0F172A" stroke="#10B981" stroke-width="2"/>
+      <circle cx="34" cy="34" r="4" fill="#10B981"/>
+      <text x="72" y="55" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="700" font-family="ui-monospace,monospace">BIOS</text>
+      <text x="72" y="71" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="ui-monospace,monospace">UEFI · Flash</text>
+  </symbol>
+  <symbol id="blk-motherboard" viewBox="0 0 240 200">
+<rect x="12" y="12" width="216" height="176" rx="14" fill="#0F5132" stroke="#0A3D2E" stroke-width="2.5"/>
+      <path d="M 50 60 H 95 M 145 60 H 168 M 120 100 V 132" stroke="#3FB68A" stroke-width="2.2" opacity="0.85"/>
+      <rect x="24" y="28" width="24" height="90" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="78" y="34" width="64" height="64" rx="10" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+      <rect x="168" y="30" width="44" height="72" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="175" y="38" width="7" height="56" rx="2" fill="#10B981"/>
+      <rect x="187" y="38" width="7" height="56" rx="2" fill="#10B981"/>
+      <rect x="199" y="38" width="7" height="56" rx="2" fill="#10B981"/>
+      <rect x="34" y="132" width="174" height="36" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+      <text x="110" y="70" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700" font-family="system-ui,sans-serif">CPU</text>
+      <text x="121" y="154" text-anchor="middle" fill="#93C5FD" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">PCIe x16 Slot</text>
+  </symbol>
+  <symbol id="blk-chassis" viewBox="0 0 200 240">
+<rect x="14" y="12" width="172" height="216" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
+      <rect x="26" y="28" width="114" height="128" rx="10" fill="#0F5132" stroke="#0A3D2E" stroke-width="2"/>
+      <rect x="150" y="32" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+      <circle cx="162" cy="44" r="5" fill="none" stroke="#10B981" stroke-width="1.8"/>
+      <rect x="26" y="170" width="70" height="42" rx="8" fill="#1E293B"/>
+      <rect x="104" y="170" width="70" height="42" rx="8" fill="#1E293B"/>
+      <text x="61" y="195" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">PSU</text>
+      <text x="139" y="195" text-anchor="middle" fill="#34D399" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">SSD</text>
+  </symbol>
+  <symbol id="blk-psu" viewBox="0 0 200 110">
+<rect x="12" y="14" width="176" height="82" rx="12" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      
+    <circle cx="54" cy="55" r="24" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="54" cy="55" r="18.2" fill="#0F172A" opacity="0.35"/>
+    <g fill="#475569" transform="translate(54,55)">
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-10.1" rx="4.3" ry="7.7" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="4.8" fill="#CBD5E1"/>
+    </g>
+      <text x="132" y="48" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="700" font-family="system-ui,sans-serif">PSU</text>
+      <text x="132" y="68" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="600" font-family="ui-monospace,monospace">12V · 5V · 3.3V</text>
+  </symbol>
+  <symbol id="blk-cooling-fan" viewBox="0 0 120 120">
+<rect x="12" y="12" width="96" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="24" cy="24" r="3" fill="#94A3B8"/><circle cx="96" cy="24" r="3" fill="#94A3B8"/>
+      <circle cx="24" cy="96" r="3" fill="#94A3B8"/><circle cx="96" cy="96" r="3" fill="#94A3B8"/>
+      
+    <circle cx="60" cy="60" r="34" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <circle cx="60" cy="60" r="25.8" fill="#0F172A" opacity="0.35"/>
+    <g fill="#64748B" transform="translate(60,60)">
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-14.3" rx="6.1" ry="10.9" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="6.8" fill="#CBD5E1"/>
+    </g>
+  </symbol>
+  <symbol id="blk-io-ports" viewBox="0 0 80 180">
+<rect x="12" y="10" width="56" height="160" rx="10" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="24" y="24" width="32" height="16" rx="3" fill="#2563EB" opacity="0.85"/>
+      <rect x="24" y="48" width="32" height="16" rx="3" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+      <rect x="24" y="72" width="32" height="16" rx="3" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+      <rect x="24" y="96" width="32" height="20" rx="3" fill="#10B981" opacity="0.85"/>
+      <circle cx="32" cy="136" r="6" fill="#34D399"/><circle cx="48" cy="136" r="6" fill="#E11D48"/>
+      <circle cx="40" cy="154" r="6" fill="#93C5FD"/>
+  </symbol>
+  <symbol id="blk-bus-pcie" viewBox="0 0 220 80">
+<rect x="12" y="14" width="196" height="52" rx="10" fill="#1E293B" stroke="#2563EB" stroke-width="2"/>
+      <line x1="28" y1="30" x2="192" y2="30" stroke="#10B981" stroke-width="2.5" stroke-dasharray="8 4"/>
+      <line x1="28" y1="42" x2="192" y2="42" stroke="#93C5FD" stroke-width="2.5"/>
+      <line x1="28" y1="54" x2="192" y2="54" stroke="#D97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="110" y="25" text-anchor="middle" fill="#F8FAFC" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">DATA · ADDR · CTRL BUS</text>
+  </symbol>
+  <symbol id="blk-monitor" viewBox="0 0 220 170">
+<rect x="14" y="12" width="192" height="122" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2.2"/>
+      <rect x="26" y="24" width="168" height="96" rx="6" fill="#0F5132"/>
+      <rect x="40" y="38" width="76" height="44" rx="5" fill="#F1F5F9" opacity="0.92"/>
+      <rect x="86" y="54" width="90" height="52" rx="5" fill="#E2E8F0" opacity="0.9"/>
+      <rect x="92" y="134" width="36" height="18" fill="#94A3B8"/>
+      <rect x="66" y="150" width="88" height="10" rx="5" fill="#94A3B8"/>
+  </symbol>
+  <symbol id="blk-keyboard" viewBox="0 0 220 90">
+<rect x="10" y="12" width="200" height="66" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.2"/>
+      <rect x="24" y="24" width="172" height="10" rx="3" fill="#CBD5E1"/>
+      <rect x="24" y="40" width="172" height="10" rx="3" fill="#CBD5E1"/>
+      <rect x="46" y="56" width="128" height="10" rx="3" fill="#CBD5E1"/>
+  </symbol>
+  <symbol id="blk-mouse" viewBox="0 0 90 120">
+<rect x="18" y="12" width="54" height="96" rx="27" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.2"/>
+      <line x1="45" y1="12" x2="45" y2="52" stroke="#94A3B8" stroke-width="2"/>
+      <line x1="18" y1="52" x2="72" y2="52" stroke="#94A3B8" stroke-width="1.6"/>
+      <rect x="41" y="24" width="8" height="16" rx="4" fill="#1E293B"/>
+  </symbol>
+  <symbol id="blk-webcam" viewBox="0 0 120 64">
+<rect x="12" y="12" width="96" height="40" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="38" cy="32" r="10" fill="#0F172A" stroke="#10B981" stroke-width="2.2"/>
+      <circle cx="38" cy="32" r="4" fill="#10B981"/>
+      <text x="76" y="36" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">CAM</text>
+  </symbol>
+  <symbol id="blk-speaker" viewBox="0 0 96 160">
+<rect x="14" y="12" width="68" height="136" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2.2"/>
+      <circle cx="48" cy="48" r="14" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="48" cy="48" r="5" fill="#0F172A"/>
+      <circle cx="48" cy="104" r="22" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="48" cy="104" r="8" fill="#0F172A"/>
+  </symbol>
+  <symbol id="blk-mic" viewBox="0 0 90 120">
+<rect x="14" y="12" width="62" height="96" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="33" y="24" width="24" height="38" rx="12" fill="#64748B"/>
+      <path d="M 27 52 A 18 18 0 0 0 63 52" fill="none" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="45" y1="70" x2="45" y2="88" stroke="#CBD5E1" stroke-width="2.5"/>
+      <line x1="31" y1="88" x2="59" y2="88" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="blk-printer" viewBox="0 0 140 120">
+<rect x="34" y="12" width="72" height="22" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="14" y="30" width="112" height="66" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.2"/>
+      <rect x="34" y="64" width="72" height="34" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="106" cy="46" r="4" fill="#10B981"/>
+  </symbol>
+  <symbol id="blk-gamepad" viewBox="0 0 140 100">
+<rect x="14" y="16" width="112" height="68" rx="22" fill="#1E293B" stroke="#94A3B8" stroke-width="2.2"/>
+      <circle cx="46" cy="50" r="13" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+      <circle cx="96" cy="50" r="11" fill="#10B981"/>
+  </symbol>
+  <symbol id="blk-joystick" viewBox="0 0 100 110">
+<rect x="14" y="18" width="72" height="78" rx="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <line x1="50" y1="76" x2="50" y2="34" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="50" cy="30" r="12" fill="#E11D48"/>
+  </symbol>
+  <symbol id="blk-server-node" viewBox="0 0 200 100">
+<rect x="12" y="14" width="176" height="72" rx="12" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="30" cy="34" r="5" fill="#10B981"/><circle cx="46" cy="34" r="5" fill="#2563EB"/>
+      <rect x="64" y="26" width="108" height="16" rx="4" fill="#334155"/>
+      <rect x="24" y="54" width="66" height="20" rx="5" fill="#0F5132" stroke="#10B981" stroke-width="1.2"/>
+      <rect x="98" y="54" width="74" height="20" rx="5" fill="#0F172A" stroke="#2563EB" stroke-width="1.2"/>
+      <text x="57" y="68" text-anchor="middle" fill="#F8FAFC" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">2×CPU</text>
+      <text x="135" y="68" text-anchor="middle" fill="#93C5FD" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">4×GPU</text>
+  </symbol>
+  <symbol id="blk-network-switch" viewBox="0 0 220 80">
+<rect x="12" y="14" width="196" height="52" rx="10" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+      <rect x="24" y="28" width="13" height="14" rx="2" fill="#10B981"/><rect x="44" y="28" width="13" height="14" rx="2" fill="#2563EB"/><rect x="64" y="28" width="13" height="14" rx="2" fill="#10B981"/><rect x="84" y="28" width="13" height="14" rx="2" fill="#2563EB"/><rect x="104" y="28" width="13" height="14" rx="2" fill="#10B981"/><rect x="124" y="28" width="13" height="14" rx="2" fill="#2563EB"/><rect x="144" y="28" width="13" height="14" rx="2" fill="#10B981"/><rect x="164" y="28" width="13" height="14" rx="2" fill="#2563EB"/>
+      <text x="110" y="58" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="ui-monospace,monospace">InfiniBand / 400GbE Switch</text>
+  </symbol>
+  <symbol id="blk-cluster-rack" viewBox="0 0 140 200">
+<rect x="14" y="12" width="112" height="176" rx="12" fill="#0F172A" stroke="#94A3B8" stroke-width="2.2"/>
+      <rect x="24" y="24" width="92" height="28" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="1.5"/><circle cx="36" cy="38" r="3.5" fill="#10B981"/><rect x="48" y="33" width="58" height="10" rx="3" fill="#334155"/><rect x="24" y="62" width="92" height="28" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1.5"/><circle cx="36" cy="76" r="3.5" fill="#10B981"/><rect x="48" y="71" width="58" height="10" rx="3" fill="#334155"/><rect x="24" y="100" width="92" height="28" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1.5"/><circle cx="36" cy="114" r="3.5" fill="#10B981"/><rect x="48" y="109" width="58" height="10" rx="3" fill="#334155"/><rect x="24" y="138" width="92" height="28" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1.5"/><circle cx="36" cy="152" r="3.5" fill="#10B981"/><rect x="48" y="147" width="58" height="10" rx="3" fill="#334155"/>
+  </symbol>
+  <symbol id="blk-cloud-network" viewBox="0 0 180 120">
+<path d="M 48 92 H 136 A 24 24 0 0 0 138 45 A 34 34 0 0 0 74 34 A 28 28 0 0 0 48 92 Z" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="72" cy="64" r="4.5" fill="#10B981"/><circle cx="110" cy="64" r="4.5" fill="#2563EB"/>
+      <line x1="76" y1="64" x2="106" y2="64" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+  </symbol>
+  <symbol id="blk-database" viewBox="0 0 140 150">
+<path d="M 24 38 V 114 A 46 16 0 0 0 116 114 V 38" fill="#1E293B" stroke="#2563EB" stroke-width="2.4"/>
+      <ellipse cx="70" cy="38" rx="46" ry="16" fill="#334155" stroke="#2563EB" stroke-width="2.4"/>
+      <path d="M 24 64 A 46 14 0 0 0 116 64" fill="none" stroke="#93C5FD" stroke-width="1.8" opacity="0.75"/>
+      <path d="M 24 90 A 46 14 0 0 0 116 90" fill="none" stroke="#93C5FD" stroke-width="1.8" opacity="0.75"/>
+      <text x="70" y="114" text-anchor="middle" fill="#34D399" font-size="11" font-weight="700" font-family="ui-monospace,monospace">SQL · KV</text>
+  </symbol>
+  <symbol id="blk-api-gateway" viewBox="0 0 160 120">
+<rect x="14" y="16" width="132" height="88" rx="14" fill="#1E293B" stroke="#10B981" stroke-width="2.4"/>
+      <line x1="28" y1="48" x2="62" y2="48" stroke="#93C5FD" stroke-width="2.5"/>
+      <line x1="98" y1="36" x2="132" y2="36" stroke="#10B981" stroke-width="2.5"/>
+      <line x1="98" y1="60" x2="132" y2="60" stroke="#D97706" stroke-width="2.5"/>
+      <rect x="62" y="30" width="36" height="36" rx="8" fill="#334155" stroke="#10B981" stroke-width="1.6"/>
+      <text x="80" y="53" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="ui-monospace,monospace">API</text>
+      <text x="80" y="88" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-family="ui-monospace,monospace">HTTP · gRPC · TLS</text>
+  </symbol>
+  <symbol id="blk-container-pod" viewBox="0 0 160 120">
+<rect x="12" y="14" width="136" height="92" rx="14" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <rect x="26" y="30" width="48" height="44" rx="8" fill="#1E293B" stroke="#2563EB" stroke-width="1.8"/>
+      <rect x="86" y="30" width="48" height="44" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.8"/>
+      <text x="50" y="56" text-anchor="middle" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">APP</text>
+      <text x="110" y="56" text-anchor="middle" fill="#34D399" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">SVC</text>
+      <text x="80" y="94" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" font-family="ui-monospace,monospace">Container Pod</text>
+  </symbol>
+  <symbol id="blk-load-balancer" viewBox="0 0 160 120">
+<rect x="14" y="14" width="132" height="92" rx="14" fill="#1E293B" stroke="#D97706" stroke-width="2.2"/>
+      <circle cx="42" cy="60" r="10" fill="#D97706"/>
+      <circle cx="118" cy="36" r="8" fill="#10B981"/>
+      <circle cx="118" cy="60" r="8" fill="#10B981"/>
+      <circle cx="118" cy="84" r="8" fill="#10B981"/>
+      <line x1="52" y1="60" x2="108" y2="36" stroke="#FDE68A" stroke-width="2"/>
+      <line x1="52" y1="60" x2="108" y2="60" stroke="#FDE68A" stroke-width="2"/>
+      <line x1="52" y1="60" x2="108" y2="84" stroke="#FDE68A" stroke-width="2"/>
+  </symbol>
+  <symbol id="blk-binary-tree" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="80" y1="36" x2="48" y2="72" stroke="#64748B" stroke-width="2.2"/>
+      <line x1="80" y1="36" x2="112" y2="72" stroke="#64748B" stroke-width="2.2"/>
+      <line x1="48" y1="72" x2="32" y2="106" stroke="#64748B" stroke-width="2"/>
+      <line x1="48" y1="72" x2="64" y2="106" stroke="#64748B" stroke-width="2"/>
+      <line x1="112" y1="72" x2="128" y2="106" stroke="#64748B" stroke-width="2"/>
+      <circle cx="80" cy="36" r="13" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+      <circle cx="48" cy="72" r="11" fill="#2563EB"/><circle cx="112" cy="72" r="11" fill="#2563EB"/>
+      <circle cx="32" cy="106" r="9" fill="#10B981"/><circle cx="64" cy="106" r="9" fill="#10B981"/><circle cx="128" cy="106" r="9" fill="#10B981"/>
+  </symbol>
+  <symbol id="blk-graph-network" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="42" y1="42" x2="118" y2="38" stroke="#64748B" stroke-width="2.2"/>
+      <line x1="42" y1="42" x2="78" y2="76" stroke="#10B981" stroke-width="2.6"/>
+      <line x1="118" y1="38" x2="78" y2="76" stroke="#64748B" stroke-width="2"/>
+      <line x1="78" y1="76" x2="46" y2="108" stroke="#64748B" stroke-width="2"/>
+      <line x1="78" y1="76" x2="122" y2="104" stroke="#10B981" stroke-width="2.6"/>
+      <line x1="46" y1="108" x2="122" y2="104" stroke="#64748B" stroke-width="2"/>
+      <circle cx="42" cy="42" r="10" fill="#10B981"/><circle cx="118" cy="38" r="10" fill="#2563EB"/>
+      <circle cx="78" cy="76" r="11" fill="#1E293B"/><circle cx="46" cy="108" r="9" fill="#D97706"/><circle cx="122" cy="104" r="10" fill="#10B981"/>
+  </symbol>
+  <symbol id="blk-hash-table" viewBox="0 0 160 130">
+<rect x="12" y="12" width="136" height="106" rx="12" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="24" y="24" width="38" height="22" rx="5" fill="#D97706"/><text x="43" y="39" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="ui-monospace,monospace">h(k)</text>
+      <line x1="62" y1="35" x2="80" y2="55" stroke="#FDE68A" stroke-width="2"/>
+      <rect x="82" y="22" width="54" height="18" rx="4" fill="#334155"/>
+      <rect x="82" y="46" width="54" height="18" rx="4" fill="#10B981"/>
+      <rect x="82" y="70" width="54" height="18" rx="4" fill="#334155"/>
+      <rect x="82" y="94" width="54" height="14" rx="4" fill="#334155"/>
+      <text x="109" y="59" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">bucket[i]</text>
+  </symbol>
+  <symbol id="blk-stack-queue" viewBox="0 0 160 130">
+<rect x="12" y="12" width="136" height="106" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 28 28 V 104 H 72 V 28" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+      <rect x="34" y="84" width="32" height="14" rx="3" fill="#2563EB"/>
+      <rect x="34" y="66" width="32" height="14" rx="3" fill="#10B981"/>
+      <rect x="34" y="48" width="32" height="14" rx="3" fill="#D97706"/>
+      <line x1="88" y1="46" x2="136" y2="46" stroke="#1E293B" stroke-width="2.2"/>
+      <line x1="88" y1="82" x2="136" y2="82" stroke="#1E293B" stroke-width="2.2"/>
+      <rect x="92" y="52" width="12" height="24" rx="3" fill="#2563EB"/>
+      <rect x="108" y="52" width="12" height="24" rx="3" fill="#10B981"/>
+      <rect x="124" y="52" width="12" height="24" rx="3" fill="#7C3AED"/>
+  </symbol>
+  <symbol id="blk-linked-list" viewBox="0 0 200 90">
+<rect x="10" y="12" width="180" height="66" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="22" y="28" width="40" height="34" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="1.8"/><line x1="46" y1="28" x2="46" y2="62" stroke="#94A3B8" stroke-width="1.4"/><circle cx="54" cy="45" r="3" fill="#10B981"/><rect x="80" y="28" width="40" height="34" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="1.8"/><line x1="104" y1="28" x2="104" y2="62" stroke="#94A3B8" stroke-width="1.4"/><circle cx="112" cy="45" r="3" fill="#10B981"/><rect x="138" y="28" width="40" height="34" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="1.8"/><line x1="162" y1="28" x2="162" y2="62" stroke="#94A3B8" stroke-width="1.4"/><circle cx="170" cy="45" r="3" fill="#10B981"/>
+      <line x1="62" y1="45" x2="78" y2="45" stroke="#10B981" stroke-width="2.2"/>
+      <line x1="120" y1="45" x2="136" y2="45" stroke="#10B981" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="blk-neural-net" viewBox="0 0 180 140">
+<rect x="10" y="10" width="160" height="120" rx="14" fill="#1E293B" stroke="#7C3AED" stroke-width="2.2"/>
+      <line x1="42" y1="38" x2="90" y2="30" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="38" x2="90" y2="57" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="38" x2="90" y2="83" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="38" x2="90" y2="110" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="70" x2="90" y2="30" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="70" x2="90" y2="57" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="70" x2="90" y2="83" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="70" x2="90" y2="110" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="102" x2="90" y2="30" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="102" x2="90" y2="57" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="102" x2="90" y2="83" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/><line x1="42" y1="102" x2="90" y2="110" stroke="#C4B5FD" stroke-width="1.3" opacity="0.55"/>
+      <line x1="90" y1="30" x2="138" y2="52" stroke="#34D399" stroke-width="1.3" opacity="0.6"/><line x1="90" y1="30" x2="138" y2="88" stroke="#34D399" stroke-width="1.3" opacity="0.6"/><line x1="90" y1="57" x2="138" y2="52" stroke="#34D399" stroke-width="1.3" opacity="0.6"/><line x1="90" y1="57" x2="138" y2="88" stroke="#34D399" stroke-width="1.3" opacity="0.6"/><line x1="90" y1="83" x2="138" y2="52" stroke="#34D399" stroke-width="1.3" opacity="0.6"/><line x1="90" y1="83" x2="138" y2="88" stroke="#34D399" stroke-width="1.3" opacity="0.6"/><line x1="90" y1="110" x2="138" y2="52" stroke="#34D399" stroke-width="1.3" opacity="0.6"/><line x1="90" y1="110" x2="138" y2="88" stroke="#34D399" stroke-width="1.3" opacity="0.6"/>
+      <circle cx="42" cy="38" r="7.5" fill="#2563EB"/><circle cx="42" cy="70" r="7.5" fill="#2563EB"/><circle cx="42" cy="102" r="7.5" fill="#2563EB"/>
+      <circle cx="90" cy="30" r="7" fill="#7C3AED"/><circle cx="90" cy="57" r="7" fill="#7C3AED"/><circle cx="90" cy="83" r="7" fill="#7C3AED"/><circle cx="90" cy="110" r="7" fill="#7C3AED"/>
+      <circle cx="138" cy="52" r="8" fill="#10B981"/><circle cx="138" cy="88" r="8" fill="#10B981"/>
+  </symbol>
+  <symbol id="blk-lock-crypto" viewBox="0 0 130 140">
+<path d="M 42 58 V 40 A 23 23 0 0 1 88 40 V 58" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+      <rect x="24" y="56" width="82" height="68" rx="14" fill="#1E293B" stroke="#10B981" stroke-width="2.4"/>
+      <circle cx="65" cy="84" r="8" fill="#10B981"/>
+      <rect x="62" y="88" width="6" height="18" rx="3" fill="#10B981"/>
+  </symbol>
+  <symbol id="blk-key-pair" viewBox="0 0 160 110">
+<rect x="10" y="12" width="140" height="86" rx="14" fill="#1E293B" stroke="#D97706" stroke-width="2.2"/>
+      <circle cx="46" cy="55" r="16" fill="none" stroke="#D97706" stroke-width="4.5"/>
+      <line x1="62" y1="55" x2="128" y2="55" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="104" y1="55" x2="104" y2="70" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="120" y1="55" x2="120" y2="68" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="blk-limit-eps-delta" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="22" y="48" width="116" height="36" fill="rgba(16,185,129,0.18)" stroke="#10B981" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <rect x="64" y="20" width="34" height="98" fill="rgba(37,99,235,0.14)" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <path d="M 24 106 Q 80 70 134 26" fill="none" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="81" cy="66" r="5" fill="#fff" stroke="#E11D48" stroke-width="2.5"/>
+      <text x="128" y="44" text-anchor="end" fill="#0F5132" font-size="11" font-weight="700" font-family="ui-monospace,monospace">±ε</text>
+      <text x="81" y="114" text-anchor="middle" fill="#2563EB" font-size="11" font-weight="700" font-family="ui-monospace,monospace">±δ</text>
+  </symbol>
+  <symbol id="blk-derivative-tangent" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="22" y1="114" x2="140" y2="114" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="26" y1="118" x2="26" y2="20" stroke="#94A3B8" stroke-width="1.5"/>
+      <path d="M 30 104 Q 82 100 134 28" fill="none" stroke="#1E293B" stroke-width="3"/>
+      <line x1="44" y1="108" x2="128" y2="42" stroke="#10B981" stroke-width="2.5"/>
+      <circle cx="86" cy="75" r="5.5" fill="#E11D48"/>
+      <text x="58" y="42" fill="#0F5132" font-size="12" font-weight="700" font-family="ui-monospace,monospace">f'(x₀)</text>
+  </symbol>
+  <symbol id="blk-integral-riemann" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="30" y="88" width="20" height="24" fill="rgba(217,119,6,0.28)" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="50" y="76" width="20" height="36" fill="rgba(217,119,6,0.28)" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="70" y="60" width="20" height="52" fill="rgba(217,119,6,0.28)" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="90" y="44" width="20" height="68" fill="rgba(217,119,6,0.28)" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="110" y="32" width="20" height="80" fill="rgba(16,185,129,0.4)" stroke="#10B981" stroke-width="1.6"/>
+      <path d="M 24 94 Q 80 76 134 26" fill="none" stroke="#1E293B" stroke-width="2.8"/>
+      <text x="34" y="42" fill="#D97706" font-size="13" font-weight="800" font-family="ui-monospace,monospace">∫ f dx</text>
+  </symbol>
+  <symbol id="blk-taylor-series" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="20" y1="70" x2="140" y2="70" stroke="#94A3B8" stroke-width="1.4"/>
+      <path d="M 22 70 C 44 20, 68 20, 80 70 C 92 120, 116 120, 138 70" fill="none" stroke="#1E293B" stroke-width="3"/>
+      <path d="M 32 104 Q 80 70 128 36" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="5 3"/>
+      <path d="M 26 88 C 52 24, 68 32, 80 70 C 92 108, 108 116, 134 52" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <text x="134" y="32" text-anchor="end" fill="#7C3AED" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">P_n(x)</text>
+  </symbol>
+  <symbol id="blk-vector-field" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <circle cx="80" cy="70" r="42" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M 52 46 L 74 36 M 106 46 L 114 68 M 106 94 L 84 104 M 52 94 L 44 72" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="80" cy="70" r="10" fill="rgba(225,29,72,0.18)" stroke="#E11D48" stroke-width="2"/>
+      <text x="80" y="74" text-anchor="middle" fill="#E11D48" font-size="9.5" font-weight="800" font-family="ui-monospace,monospace">∇×</text>
+  </symbol>
+  <symbol id="blk-stokes-boundary" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#1E293B" stroke="#10B981" stroke-width="2.2"/>
+      <rect x="30" y="26" width="100" height="72" rx="6" fill="rgba(16,185,129,0.14)" stroke="#10B981" stroke-width="3"/>
+      <line x1="80" y1="26" x2="80" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="30" y1="62" x2="130" y2="62" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="80" y="118" text-anchor="middle" fill="#34D399" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">∫∂Ω ω = ∫Ω dω</text>
+  </symbol>
+  <symbol id="blk-matrix-grid" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#1E293B" stroke="#2563EB" stroke-width="2.2"/>
+      <path d="M 38 28 H 28 V 112 H 38 M 122 28 H 132 V 112 H 122" fill="none" stroke="#93C5FD" stroke-width="3"/>
+      <rect x="44" y="34" width="20" height="18" rx="4" fill="#10B981"/><rect x="70" y="34" width="20" height="18" rx="4" fill="#334155"/><rect x="96" y="34" width="20" height="18" rx="4" fill="#334155"/><rect x="44" y="58" width="20" height="18" rx="4" fill="#334155"/><rect x="70" y="58" width="20" height="18" rx="4" fill="#10B981"/><rect x="96" y="58" width="20" height="18" rx="4" fill="#334155"/><rect x="44" y="82" width="20" height="18" rx="4" fill="#334155"/><rect x="70" y="82" width="20" height="18" rx="4" fill="#334155"/><rect x="96" y="82" width="20" height="18" rx="4" fill="#10B981"/>
+  </symbol>
+  <symbol id="blk-vector-space" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="28" y1="108" x2="134" y2="108" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="38" y1="118" x2="38" y2="22" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="38" y1="108" x2="112" y2="82" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="38" y1="108" x2="66" y2="38" stroke="#10B981" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="38" y1="108" x2="132" y2="26" stroke="#E11D48" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <text x="116" y="88" fill="#2563EB" font-size="11" font-weight="700" font-family="ui-monospace,monospace">v₁</text>
+      <text x="52" y="34" fill="#0F5132" font-size="11" font-weight="700" font-family="ui-monospace,monospace">v₂</text>
+  </symbol>
+  <symbol id="blk-eigen-transform" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <ellipse cx="80" cy="70" rx="48" ry="26" transform="rotate(-24 80 70)" fill="rgba(124,58,237,0.12)" stroke="#7C3AED" stroke-width="2.2"/>
+      <line x1="80" y1="70" x2="122" y2="51" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="80" y1="70" x2="69" y2="46" stroke="#10B981" stroke-width="2.8" stroke-linecap="round"/>
+      <text x="80" y="118" text-anchor="middle" fill="#7C3AED" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">A v = λ v</text>
+  </symbol>
+  <symbol id="blk-bell-curve" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <path d="M 22 106 C 46 106, 56 32, 80 32 C 104 32, 114 106, 138 106 Z" fill="rgba(37,99,235,0.2)" stroke="#2563EB" stroke-width="2.8"/>
+      <line x1="80" y1="32" x2="80" y2="108" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="80" y="122" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="700" font-family="ui-monospace,monospace">N(μ, σ²)</text>
+  </symbol>
+  <symbol id="blk-venn-sets" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <circle cx="62" cy="70" r="34" fill="rgba(37,99,235,0.22)" stroke="#2563EB" stroke-width="2.4"/>
+      <circle cx="98" cy="70" r="34" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="2.4"/>
+      <text x="48" y="74" text-anchor="middle" fill="#2563EB" font-size="13" font-weight="700">A</text>
+      <text x="112" y="74" text-anchor="middle" fill="#0F5132" font-size="13" font-weight="700">B</text>
+      <text x="80" y="74" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800">A∩B</text>
+  </symbol>
+  <symbol id="blk-manifold-torus" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#1E293B" stroke="#7C3AED" stroke-width="2.2"/>
+      <ellipse cx="80" cy="68" rx="48" ry="30" fill="rgba(139,92,246,0.22)" stroke="#C4B5FD" stroke-width="2.6"/>
+      <ellipse cx="80" cy="68" rx="18" ry="9" fill="#1E293B" stroke="#10B981" stroke-width="2.2"/>
+      <path d="M 48 56 Q 80 42 112 56" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="80" y="118" text-anchor="middle" fill="#C4B5FD" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">χ(T²) = 0</text>
+  </symbol>
+  <symbol id="blk-optimization-valley" viewBox="0 0 160 140">
+<rect x="10" y="10" width="140" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <ellipse cx="80" cy="70" rx="50" ry="32" fill="none" stroke="#CBD5E1" stroke-width="1.6"/>
+      <ellipse cx="80" cy="70" rx="32" ry="20" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+      <ellipse cx="80" cy="70" rx="14" ry="9" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="1.8"/>
+      <path d="M 122 44 L 100 56 L 86 66 L 80 70" fill="none" stroke="#E11D48" stroke-width="2.6"/>
+      <circle cx="122" cy="44" r="4.5" fill="#E11D48"/><circle cx="80" cy="70" r="5" fill="#10B981"/>
+  </symbol>
+</svg>
