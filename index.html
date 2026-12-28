@@ -202,12 +202,12 @@ title: Home
     <h1>Kho lưu trữ Template, Asset &amp; Skills cho hệ thống khóa học tự học</h1>
     <p>
       Trang này tập trung toàn bộ tài nguyên dùng chung để xây dựng và đồng bộ các khóa học song ngữ Việt–Anh trên Jekyll:
-      <strong>56 block SVG</strong> theo 8 nhóm thực thể (IT, phần cứng, mạng, toán học),
+      <strong>110 block SVG</strong> theo 10 nhóm thực thể (Phần cứng, OS, Mạng, CS, AI/Deep Learning, Giải tích, Toán &amp; Xác suất),
       <strong>7 skills tái sử dụng</strong> cho bài giảng, sơ đồ và video Manim,
       cùng <strong>hệ thống style define</strong> chuẩn hóa và công cụ <strong>Style Manager</strong>.
     </p>
     <div class="th-actions">
-      <a class="th-btn th-btn-primary" href="{{ '/public/blocks/' | relative_url }}">Mở danh mục Block SVG (56)</a>
+      <a class="th-btn th-btn-primary" href="{{ '/public/blocks/' | relative_url }}">Mở danh mục Block SVG (110)</a>
       <a class="th-btn" href="{{ '/public/blocks/#sec-skills' | relative_url }}">Skills đã thu thập (7)</a>
       <a class="th-btn" href="{{ '/public/blocks/#sec-styles' | relative_url }}">Style Define chuẩn</a>
       <a class="th-btn" href="{{ '/style-manager/' | relative_url }}">Template Style Manager</a>
@@ -216,8 +216,8 @@ title: Home
 
   <section class="th-stats" aria-label="Thống kê nhanh">
     <div class="th-stat">
-      <div class="th-stat-num">56</div>
-      <div class="th-stat-label">SVG Block Assets (8 nhóm thực thể)</div>
+      <div class="th-stat-num">110</div>
+      <div class="th-stat-label">SVG Block Assets (10 nhóm thực thể)</div>
     </div>
     <div class="th-stat">
       <div class="th-stat-num">7</div>
@@ -237,10 +237,10 @@ title: Home
   <div class="th-grid">
     <a class="th-card" href="{{ '/public/blocks/' | relative_url }}">
       <div class="th-card-kicker">Visual Assets</div>
-      <h3>Danh mục 56 Block SVG</h3>
+      <h3>Danh mục 110 Block SVG</h3>
       <p>
-        Bộ icon/block vector phẳng chia theo 8 nhóm: Compute (6), Memory (6), System (6),
-        Peripheral (9), Network (8), CS &amp; AI (8), Calculus (6), Math (7). Hỗ trợ sao chép nhanh
+        Bộ icon/block vector phẳng chia theo 10 nhóm: Compute (12), Memory (12), System &amp; OS (12),
+        Peripheral (12), Network (12), CS (10), AI &amp; DL (10), Calculus (10), Math (10), Stats (10). Hỗ trợ sao chép nhanh
         mã nhúng <span class="th-code">&lt;img&gt;</span>, <span class="th-code">&lt;use&gt;</span> và <span class="th-code">ExploreKit</span>.
       </p>
       <div class="th-card-meta">Xem theo nhóm →</div>
@@ -331,7 +331,7 @@ title: Home
   <h2 class="th-sec-title">3. Cấu trúc tệp cốt lõi của repo template</h2>
   <div class="th-note">
     <strong>Đường dẫn dùng nhanh khi sao chép sang khóa học mới:</strong><br>
-    • <span class="th-code">public/blocks/</span> — 56 file SVG rời (<span class="th-code">svg/*.svg</span>), <span class="th-code">sprites.svg</span>, registry <span class="th-code">blocks.js</span> và trang tra cứu theo nhóm.<br>
+    • <span class="th-code">public/blocks/</span> — 110 file SVG rời (<span class="th-code">svg/*.svg</span>), <span class="th-code">sprites.svg</span>, registry <span class="th-code">blocks.js</span> và trang tra cứu theo nhóm.<br>
     • <span class="th-code">public/css/course-theme.css</span> &amp; <span class="th-code">public/css/content-boxes.css</span> — biến màu, typography và 12 hộp nội dung.<br>
     • <span class="th-code">style-manager/</span> — web app tĩnh quản lý &amp; xuất CSS/JSON style token.<br>
     • <span class="th-code">scripts/build_blocks.py</span> — script tái tạo bộ SVG block và sprite sheet.

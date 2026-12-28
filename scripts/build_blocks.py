@@ -402,7 +402,7 @@ BLOCKS = [
       <line x1="62" y1="45" x2="78" y2="45" stroke="{T['emerald']}" stroke-width="2.2"/>
       <line x1="120" y1="45" x2="136" y2="45" stroke="{T['emerald']}" stroke-width="2.2"/>'''),
 
-    ("neural-net", "cs", "Mạng Nơ-ron (Neural Network)", "Neural Network (MLP)", 180, 140, f'''
+    ("neural-net", "ai", "Mạng Nơ-ron (Neural Network)", "Neural Network (MLP)", 180, 140, f'''
       <rect x="10" y="10" width="160" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['violet']}" stroke-width="2.2"/>
       {"".join(f'<line x1="42" y1="{y1}" x2="90" y2="{y2}" stroke="{T["violet_soft"]}" stroke-width="1.3" opacity="0.55"/>' for y1 in (38,70,102) for y2 in (30,57,83,110))}
       {"".join(f'<line x1="90" y1="{y2}" x2="138" y2="{y3}" stroke="{T["emerald_soft"]}" stroke-width="1.3" opacity="0.6"/>' for y2 in (30,57,83,110) for y3 in (52,88))}
@@ -497,7 +497,7 @@ BLOCKS = [
       <line x1="80" y1="70" x2="69" y2="46" stroke="{T['emerald']}" stroke-width="2.8" stroke-linecap="round"/>
       <text x="80" y="118" text-anchor="middle" fill="{T['violet']}" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">A v = λ v</text>'''),
 
-    ("bell-curve", "math", "Phân phối Chuẩn Gauss N(μ, σ²)", "Gaussian Distribution", 160, 140, f'''
+    ("bell-curve", "stats", "Phân phối Chuẩn Gauss N(μ, σ²)", "Gaussian Distribution", 160, 140, f'''
       <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
       <path d="M 22 106 C 46 106, 56 32, 80 32 C 104 32, 114 106, 138 106 Z" fill="rgba(37,99,235,0.2)" stroke="{T['blue']}" stroke-width="2.8"/>
       <line x1="80" y1="32" x2="80" y2="108" stroke="{T['rose']}" stroke-width="2" stroke-dasharray="4 3"/>
@@ -525,6 +525,503 @@ BLOCKS = [
       <ellipse cx="80" cy="70" rx="14" ry="9" fill="rgba(16,185,129,0.22)" stroke="{T['emerald']}" stroke-width="1.8"/>
       <path d="M 122 44 L 100 56 L 86 66 L 80 70" fill="none" stroke="{T['rose']}" stroke-width="2.6"/>
       <circle cx="122" cy="44" r="4.5" fill="{T['rose']}"/><circle cx="80" cy="70" r="5" fill="{T['emerald']}"/>'''),
+
+    # ==================== +54 ENRICHED BLOCKS (110 TOTAL / 10 GROUPS) ====================
+
+    # --- COMPUTE (+6 -> 12) ---
+    ("npu-tpu", "compute", "NPU / TPU (Mảng Systolic AI)", "NPU / TPU (Systolic Array)", 160, 160, f"""
+      {pins_h(34, 8, 8, 12)}{pins_h(34, 146, 8, 12)}{pins_v(8, 34, 8, 12)}{pins_v(146, 34, 8, 12)}
+      <rect x="16" y="16" width="128" height="128" rx="16" fill="{T['bg_dark']}" stroke="{T['violet']}" stroke-width="2.5"/>
+      <rect x="28" y="28" width="104" height="76" rx="8" fill="{T['bg_darker']}" stroke="{T['stroke_dark']}" stroke-width="1.4"/>
+      <g fill="{T['violet']}" opacity="0.85">
+        <rect x="38" y="36" width="16" height="16" rx="3"/><rect x="60" y="36" width="16" height="16" rx="3"/>
+        <rect x="82" y="36" width="16" height="16" rx="3"/><rect x="104" y="36" width="16" height="16" rx="3"/>
+        <rect x="38" y="58" width="16" height="16" rx="3" fill="{T['emerald']}"/><rect x="60" y="58" width="16" height="16" rx="3" fill="{T['emerald']}"/>
+        <rect x="82" y="58" width="16" height="16" rx="3" fill="{T['emerald']}"/><rect x="104" y="58" width="16" height="16" rx="3" fill="{T['emerald']}"/>
+        <rect x="38" y="80" width="16" height="16" rx="3" fill="{T['blue']}"/><rect x="60" y="80" width="16" height="16" rx="3" fill="{T['blue']}"/>
+        <rect x="82" y="80" width="16" height="16" rx="3" fill="{T['blue']}"/><rect x="104" y="80" width="16" height="16" rx="3" fill="{T['blue']}"/>
+      </g>
+      <text x="80" y="128" text-anchor="middle" fill="{T['violet_soft']}" font-size="13" font-weight="800" font-family="ui-monospace,monospace">NPU · MXU</text>"""),
+
+    ("fpga", "compute", "FPGA (Logic Khả trình)", "FPGA (Programmable Logic)", 160, 160, f"""
+      {pins_h(34, 8, 8, 12)}{pins_h(34, 146, 8, 12)}{pins_v(8, 34, 8, 12)}{pins_v(146, 34, 8, 12)}
+      <rect x="16" y="16" width="128" height="128" rx="14" fill="{T['pcb']}" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <g stroke="{T['emerald_soft']}" stroke-width="1.2" opacity="0.6">
+        <line x1="58" y1="30" x2="58" y2="110"/><line x1="102" y1="30" x2="102" y2="110"/>
+        <line x1="30" y1="56" x2="130" y2="56"/><line x1="30" y1="86" x2="130" y2="86"/>
+      </g>
+      <rect x="32" y="34" width="22" height="18" rx="4" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="1.4"/>
+      <rect x="69" y="34" width="22" height="18" rx="4" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="1.4"/>
+      <rect x="106" y="34" width="22" height="18" rx="4" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="1.4"/>
+      <rect x="32" y="62" width="22" height="18" rx="4" fill="{T['bg_dark']}" stroke="{T['blue_soft']}" stroke-width="1.4"/>
+      <rect x="69" y="62" width="22" height="18" rx="4" fill="{T['bg_dark']}" stroke="{T['blue_soft']}" stroke-width="1.4"/>
+      <rect x="106" y="62" width="22" height="18" rx="4" fill="{T['bg_dark']}" stroke="{T['blue_soft']}" stroke-width="1.4"/>
+      <rect x="32" y="90" width="96" height="18" rx="4" fill="{T['bg_darker']}" stroke="{T['emerald_soft']}" stroke-width="1.2"/>
+      <text x="80" y="103" text-anchor="middle" fill="{T['emerald_soft']}" font-size="10" font-weight="700" font-family="ui-monospace,monospace">LUT · DSP · BRAM</text>
+      <text x="80" y="132" text-anchor="middle" fill="{T['text_light']}" font-size="13" font-weight="800" font-family="ui-monospace,monospace">FPGA</text>"""),
+
+    ("pipeline-stages", "compute", "Đường ống CPU 5 tầng (Pipeline)", "5-Stage CPU Pipeline", 220, 120, f"""
+      <rect x="8" y="10" width="204" height="100" rx="14" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="2"/>
+      <rect x="18" y="30" width="32" height="44" rx="6" fill="{T['blue']}"/><text x="34" y="56" text-anchor="middle" fill="{T['white']}" font-size="11" font-weight="800" font-family="ui-monospace,monospace">IF</text>
+      <rect x="56" y="30" width="32" height="44" rx="6" fill="{T['violet']}"/><text x="72" y="56" text-anchor="middle" fill="{T['white']}" font-size="11" font-weight="800" font-family="ui-monospace,monospace">ID</text>
+      <rect x="94" y="30" width="32" height="44" rx="6" fill="{T['emerald']}"/><text x="110" y="56" text-anchor="middle" fill="{T['bg_darker']}" font-size="11" font-weight="800" font-family="ui-monospace,monospace">EX</text>
+      <rect x="132" y="30" width="32" height="44" rx="6" fill="{T['amber']}"/><text x="148" y="56" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">MEM</text>
+      <rect x="170" y="30" width="32" height="44" rx="6" fill="{T['rose']}"/><text x="186" y="56" text-anchor="middle" fill="{T['white']}" font-size="11" font-weight="800" font-family="ui-monospace,monospace">WB</text>
+      <text x="110" y="96" text-anchor="middle" fill="{T['text_muted']}" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">5-STAGE PIPELINE</text>"""),
+
+    ("simd-vector", "compute", "Đơn vị SIMD / Vector Lanes", "SIMD Vector Unit", 180, 140, f"""
+      <rect x="10" y="10" width="160" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['blue']}" stroke-width="2.2"/>
+      <rect x="24" y="22" width="132" height="22" rx="5" fill="{T['bg_sub']}" stroke="{T['amber']}" stroke-width="1.4"/>
+      <text x="90" y="37" text-anchor="middle" fill="{T['amber_soft']}" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">1 INSTRUCTION (AVX)</text>
+      <rect x="24" y="56" width="28" height="46" rx="5" fill="{T['emerald']}"/><text x="38" y="83" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">L0</text>
+      <rect x="58" y="56" width="28" height="46" rx="5" fill="{T['emerald']}"/><text x="72" y="83" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">L1</text>
+      <rect x="92" y="56" width="28" height="46" rx="5" fill="{T['emerald']}"/><text x="106" y="83" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">L2</text>
+      <rect x="126" y="56" width="28" height="46" rx="5" fill="{T['emerald']}"/><text x="140" y="83" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">L3</text>
+      <text x="90" y="119" text-anchor="middle" fill="{T['blue_soft']}" font-size="10" font-weight="700" font-family="ui-monospace,monospace">4× PARALLEL DATA</text>"""),
+
+    ("branch-predictor", "compute", "Bộ dự đoán nhánh (Branch Predictor)", "Branch Predictor (BTB)", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="2.2"/>
+      <circle cx="42" cy="70" r="14" fill="{T['bg_sub']}" stroke="{T['amber']}" stroke-width="2"/>
+      <text x="42" y="74" text-anchor="middle" fill="{T['amber_soft']}" font-size="11" font-weight="800">IF</text>
+      <path d="M 56 64 C 74 44, 88 42, 106 42" fill="none" stroke="{T['emerald']}" stroke-width="2.6"/>
+      <path d="M 56 76 C 74 96, 88 98, 106 98" fill="none" stroke="{T['rose']}" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <rect x="106" y="30" width="32" height="24" rx="5" fill="{T['emerald']}"/><text x="122" y="46" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">T</text>
+      <rect x="106" y="86" width="32" height="24" rx="5" fill="{T['bg_sub']}" stroke="{T['rose']}" stroke-width="1.5"/><text x="122" y="102" text-anchor="middle" fill="{T['rose_soft']}" font-size="10" font-weight="800">NT</text>
+      <text x="80" y="122" text-anchor="middle" fill="{T['text_muted']}" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">BTB · 2-BIT</text>"""),
+
+    ("mmu-tlb", "compute", "MMU & TLB (Dịch địa chỉ ảo)", "MMU & TLB Translation", 180, 140, f"""
+      <rect x="10" y="10" width="160" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="2.2"/>
+      <rect x="20" y="26" width="46" height="32" rx="6" fill="{T['blue']}"/><text x="43" y="46" text-anchor="middle" fill="{T['white']}" font-size="10.5" font-weight="800">VA</text>
+      <rect x="114" y="26" width="46" height="32" rx="6" fill="{T['emerald']}"/><text x="137" y="46" text-anchor="middle" fill="{T['bg_darker']}" font-size="10.5" font-weight="800">PA</text>
+      <path d="M 68 42 L 110 42" stroke="{T['amber']}" stroke-width="2.4" stroke-dasharray="4 3"/>
+      <rect x="28" y="70" width="124" height="44" rx="8" fill="{T['bg_darker']}" stroke="{T['amber']}" stroke-width="1.6"/>
+      <text x="90" y="89" text-anchor="middle" fill="{T['amber_soft']}" font-size="11" font-weight="800" font-family="ui-monospace,monospace">TLB CACHE</text>
+      <text x="90" y="105" text-anchor="middle" fill="{T['text_muted']}" font-size="9.5" font-family="ui-monospace,monospace">VPN → PFN</text>"""),
+
+    # --- MEMORY (+6 -> 12) ---
+    ("virtual-memory", "memory", "Bộ nhớ ảo & Bảng trang (Virtual Memory)", "Virtual Memory & Page Table", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="20" y="24" width="46" height="20" rx="4" fill="{T['blue']}"/><text x="43" y="38" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="700">Stack</text>
+      <rect x="20" y="50" width="46" height="20" rx="4" fill="{T['emerald']}"/><text x="43" y="64" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="700">Heap</text>
+      <rect x="20" y="76" width="46" height="20" rx="4" fill="{T['amber']}"/><text x="43" y="90" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="700">Data</text>
+      <rect x="20" y="102" width="46" height="18" rx="4" fill="{T['bg_dark']}"/><text x="43" y="114" text-anchor="middle" fill="{T['white']}" font-size="9" font-weight="700">Text</text>
+      <rect x="102" y="24" width="46" height="96" rx="6" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="1.8"/>
+      <line x1="66" y1="34" x2="102" y2="54" stroke="{T['blue']}" stroke-width="1.8"/>
+      <line x1="66" y1="60" x2="102" y2="38" stroke="{T['emerald']}" stroke-width="1.8"/>
+      <line x1="66" y1="86" x2="102" y2="96" stroke="{T['amber']}" stroke-width="1.8"/>
+      <text x="125" y="76" text-anchor="middle" fill="{T['emerald_soft']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">RAM</text>"""),
+
+    ("memory-hierarchy", "memory", "Tháp phân cấp bộ nhớ (Hierarchy)", "Memory Hierarchy Pyramid", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <polygon points="85,20 105,44 65,44" fill="{T['rose']}"/>
+      <polygon points="62,48 108,48 122,72 48,72" fill="{T['amber']}"/>
+      <polygon points="45,76 125,76 138,100 32,100" fill="{T['emerald']}"/>
+      <polygon points="29,104 141,104 150,122 20,122" fill="{T['bg_dark']}"/>
+      <text x="85" y="40" text-anchor="middle" fill="{T['white']}" font-size="8.5" font-weight="800">REG</text>
+      <text x="85" y="64" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="800">L1/L2/L3</text>
+      <text x="85" y="92" text-anchor="middle" fill="{T['white']}" font-size="10" font-weight="800">DRAM</text>
+      <text x="85" y="117" text-anchor="middle" fill="{T['emerald_soft']}" font-size="9.5" font-weight="800">SSD / HDD</text>"""),
+
+    ("filesystem-inode", "memory", "Hệ thống tệp & Inode (Filesystem)", "Filesystem & Inode", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="2"/>
+      <rect x="22" y="24" width="54" height="72" rx="7" fill="{T['bg_darker']}" stroke="{T['amber']}" stroke-width="1.6"/>
+      <text x="49" y="42" text-anchor="middle" fill="{T['amber_soft']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">INODE</text>
+      <line x1="28" y1="52" x2="70" y2="52" stroke="{T['stroke_dark']}" stroke-width="1.2"/>
+      <text x="49" y="66" text-anchor="middle" fill="{T['text_muted']}" font-size="8.5">meta · ptr0</text>
+      <text x="49" y="82" text-anchor="middle" fill="{T['text_muted']}" font-size="8.5">ptr1 · ind</text>
+      <rect x="102" y="24" width="44" height="20" rx="4" fill="{T['emerald']}"/><text x="124" y="38" text-anchor="middle" fill="{T['bg_darker']}" font-size="9" font-weight="800">BLK 0</text>
+      <rect x="102" y="50" width="44" height="20" rx="4" fill="{T['emerald']}"/><text x="124" y="64" text-anchor="middle" fill="{T['bg_darker']}" font-size="9" font-weight="800">BLK 1</text>
+      <rect x="102" y="76" width="44" height="20" rx="4" fill="{T['blue']}"/><text x="124" y="90" text-anchor="middle" fill="{T['white']}" font-size="9" font-weight="800">BLK 2</text>
+      <path d="M 76 62 L 100 34 M 76 68 L 100 60 M 76 80 L 100 86" stroke="{T['emerald_soft']}" stroke-width="1.6"/>
+      <text x="85" y="118" text-anchor="middle" fill="{T['text_muted']}" font-size="9.5" font-family="ui-monospace,monospace">ext4 · POSIX</text>"""),
+
+    ("swap-page", "memory", "Khung trang & Swap (Page Frame)", "Page Frame & Swap", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="22" y="28" width="44" height="62" rx="7" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="1.8"/>
+      <text x="44" y="63" text-anchor="middle" fill="{T['emerald_soft']}" font-size="10.5" font-weight="800">4 KiB</text>
+      <rect x="94" y="28" width="44" height="62" rx="7" fill="{T['bg_sub']}" stroke="{T['amber']}" stroke-width="1.8"/>
+      <text x="116" y="63" text-anchor="middle" fill="{T['amber_soft']}" font-size="10.5" font-weight="800">SWAP</text>
+      <path d="M 68 48 L 92 48" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <path d="M 92 70 L 68 70" stroke="{T['amber']}" stroke-width="2.4"/>
+      <text x="80" y="114" text-anchor="middle" fill="{T['text_dark']}" font-size="10" font-weight="700" font-family="ui-monospace,monospace">PAGE IN / OUT</text>"""),
+
+    ("dma-controller", "memory", "Bộ điều khiển DMA (Direct Memory)", "DMA Controller", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['blue']}" stroke-width="2.2"/>
+      <rect x="22" y="24" width="42" height="30" rx="6" fill="{T['bg_sub']}" stroke="{T['stroke_light']}" stroke-width="1.4"/>
+      <text x="43" y="43" text-anchor="middle" fill="{T['text_light']}" font-size="10" font-weight="700">I/O</text>
+      <rect x="106" y="24" width="42" height="30" rx="6" fill="{T['emerald']}"/>
+      <text x="127" y="43" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">RAM</text>
+      <rect x="44" y="76" width="82" height="34" rx="7" fill="{T['blue']}"/>
+      <text x="85" y="97" text-anchor="middle" fill="{T['white']}" font-size="11.5" font-weight="800" font-family="ui-monospace,monospace">DMA ENG</text>
+      <path d="M 43 54 L 43 93 M 127 54 L 127 93" stroke="{T['amber']}" stroke-width="2.4" stroke-dasharray="4 3"/>"""),
+
+    ("tape-archive", "memory", "Băng từ lưu trữ lạnh (Cold Tape)", "Tape Cold Archive", 160, 130, f"""
+      <rect x="12" y="14" width="136" height="102" rx="14" fill="{T['bg_dark']}" stroke="{T['stroke_light']}" stroke-width="2"/>
+      <circle cx="54" cy="60" r="24" fill="{T['bg_darker']}" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <circle cx="54" cy="60" r="8" fill="{T['metal_mid']}"/>
+      <circle cx="106" cy="60" r="24" fill="{T['bg_darker']}" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <circle cx="106" cy="60" r="8" fill="{T['metal_mid']}"/>
+      <line x1="54" y1="84" x2="106" y2="84" stroke="{T['amber']}" stroke-width="2.4"/>
+      <text x="80" y="106" text-anchor="middle" fill="{T['text_muted']}" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">LTO · COLD</text>"""),
+
+    # --- SYSTEM (+6 -> 12) ---
+    ("clock-oscillator", "system", "Bộ tạo xung nhịp (System Clock)", "System Clock Oscillator", 160, 130, f"""
+      <rect x="12" y="14" width="136" height="102" rx="14" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="2.2"/>
+      <polyline points="24,74 38,74 38,38 58,38 58,74 78,74 78,38 98,38 98,74 118,74 118,38 136,38" fill="none" stroke="{T['emerald_soft']}" stroke-width="3" stroke-linejoin="round"/>
+      <text x="80" y="102" text-anchor="middle" fill="{T['amber_soft']}" font-size="11" font-weight="800" font-family="ui-monospace,monospace">CLK · 4.2 GHz</text>"""),
+
+    ("os-kernel", "system", "Nhân hệ điều hành (OS Kernel Rings)", "OS Kernel Protection Rings", 160, 160, f"""
+      <rect x="10" y="10" width="140" height="140" rx="16" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <circle cx="80" cy="80" r="56" fill="rgba(37,99,235,0.12)" stroke="{T['blue']}" stroke-width="2"/>
+      <circle cx="80" cy="80" r="38" fill="rgba(16,185,129,0.2)" stroke="{T['emerald']}" stroke-width="2"/>
+      <circle cx="80" cy="80" r="20" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="2"/>
+      <text x="80" y="84" text-anchor="middle" fill="{T['amber_soft']}" font-size="9.5" font-weight="800">RING 0</text>
+      <text x="80" y="54" text-anchor="middle" fill="{T['pcb']}" font-size="8.5" font-weight="700">KERNEL</text>
+      <text x="80" y="34" text-anchor="middle" fill="{T['blue']}" font-size="8.5" font-weight="700">USER SPACE</text>"""),
+
+    ("process-thread", "system", "Tiến trình & Luồng (Process / Threads)", "Process & Thread Pool", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="2"/>
+      <rect x="20" y="20" width="130" height="24" rx="5" fill="{T['pcb']}" stroke="{T['emerald_soft']}" stroke-width="1.2"/>
+      <text x="85" y="36" text-anchor="middle" fill="{T['text_light']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">PROCESS (PID)</text>
+      <rect x="22" y="54" width="36" height="58" rx="6" fill="{T['blue']}"/><text x="40" y="87" text-anchor="middle" fill="{T['white']}" font-size="10" font-weight="800">T1</text>
+      <rect x="67" y="54" width="36" height="58" rx="6" fill="{T['emerald']}"/><text x="85" y="87" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">T2</text>
+      <rect x="112" y="54" width="36" height="58" rx="6" fill="{T['violet']}"/><text x="130" y="87" text-anchor="middle" fill="{T['white']}" font-size="10" font-weight="800">T3</text>"""),
+
+    ("scheduler-queue", "system", "Bộ lập lịch CPU (OS Scheduler)", "CPU Scheduler States", 180, 130, f"""
+      <rect x="8" y="10" width="164" height="110" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="18" y="34" width="44" height="28" rx="6" fill="{T['blue']}"/><text x="40" y="52" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="800">READY</text>
+      <rect x="74" y="34" width="46" height="28" rx="6" fill="{T['emerald']}"/><text x="97" y="52" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="800">RUN</text>
+      <rect x="128" y="34" width="36" height="28" rx="6" fill="{T['rose']}"/><text x="146" y="52" text-anchor="middle" fill="{T['white']}" font-size="8.5" font-weight="800">WAIT</text>
+      <path d="M 62 48 L 74 48 M 120 48 L 128 48" stroke="{T['text_dark']}" stroke-width="2"/>
+      <path d="M 146 62 C 146 92, 40 92, 40 62" fill="none" stroke="{T['amber']}" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="90" y="106" text-anchor="middle" fill="{T['text_dark']}" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">ROUND ROBIN / CFS</text>"""),
+
+    ("mutex-semaphore", "system", "Đồng bộ hóa (Mutex & Semaphore)", "Mutex & Semaphore", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['rose']}" stroke-width="2.2"/>
+      <path d="M 62 56 V 42 A 18 18 0 0 1 98 42 V 56" fill="none" stroke="{T['amber']}" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="52" y="54" width="56" height="42" rx="8" fill="{T['bg_sub']}" stroke="{T['rose']}" stroke-width="2"/>
+      <circle cx="80" cy="72" r="5" fill="{T['amber_soft']}"/><rect x="78" y="75" width="4" height="11" rx="1.5" fill="{T['amber_soft']}"/>
+      <text x="80" y="116" text-anchor="middle" fill="{T['rose_soft']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">MUTEX · SEM</text>"""),
+
+    ("compiler-pipeline", "system", "Chuỗi biên dịch (Compiler Pipeline)", "Compiler Pipeline (C to ELF)", 200, 120, f"""
+      <rect x="8" y="10" width="184" height="100" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="18" y="34" width="36" height="36" rx="6" fill="{T['blue']}"/><text x="36" y="56" text-anchor="middle" fill="{T['white']}" font-size="10.5" font-weight="800">.c</text>
+      <rect x="62" y="34" width="36" height="36" rx="6" fill="{T['violet']}"/><text x="80" y="56" text-anchor="middle" fill="{T['white']}" font-size="10" font-weight="800">.s</text>
+      <rect x="106" y="34" width="36" height="36" rx="6" fill="{T['amber']}"/><text x="124" y="56" text-anchor="middle" fill="{T['white']}" font-size="10.5" font-weight="800">.o</text>
+      <rect x="150" y="34" width="34" height="36" rx="6" fill="{T['emerald']}"/><text x="167" y="56" text-anchor="middle" fill="{T['white']}" font-size="10" font-weight="800">ELF</text>
+      <text x="100" y="94" text-anchor="middle" fill="{T['text_dark']}" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">CPP → CC → AS → LD</text>"""),
+
+    # --- PERIPHERAL (+3 -> 12) ---
+    ("usb-hub", "peripheral", "Cổng USB-C / Hub mở rộng", "USB-C Hub", 160, 120, f"""
+      <rect x="14" y="24" width="132" height="72" rx="14" fill="{T['metal']}" stroke="{T['stroke_dark']}" stroke-width="2.2"/>
+      <rect x="28" y="46" width="28" height="16" rx="8" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="1.8"/>
+      <rect x="66" y="46" width="28" height="16" rx="8" fill="{T['bg_dark']}" stroke="{T['blue']}" stroke-width="1.8"/>
+      <rect x="104" y="46" width="28" height="16" rx="8" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="1.8"/>
+      <text x="80" y="84" text-anchor="middle" fill="{T['text_dark']}" font-size="10.5" font-weight="800" font-family="ui-monospace,monospace">USB-C · 40Gbps</text>"""),
+
+    ("sensor-iot", "peripheral", "Cảm biến IoT & ADC", "IoT Sensor & ADC", 150, 140, f"""
+      <rect x="14" y="14" width="122" height="112" rx="14" fill="{T['pcb']}" stroke="{T['emerald']}" stroke-width="2.2"/>
+      <circle cx="75" cy="58" r="22" fill="{T['bg_dark']}" stroke="{T['emerald_soft']}" stroke-width="2"/>
+      <circle cx="75" cy="58" r="9" fill="{T['emerald']}"/>
+      <path d="M 42 58 A 33 33 0 0 1 108 58" fill="none" stroke="{T['amber_soft']}" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="75" y="106" text-anchor="middle" fill="{T['text_light']}" font-size="10.5" font-weight="800" font-family="ui-monospace,monospace">IoT · ADC</text>"""),
+
+    ("vr-headset", "peripheral", "Kính VR / XR Display", "VR / XR Headset", 170, 120, f"""
+      <rect x="14" y="26" width="142" height="68" rx="22" fill="{T['bg_dark']}" stroke="{T['violet']}" stroke-width="2.4"/>
+      <rect x="28" y="40" width="48" height="40" rx="12" fill="{T['bg_darker']}" stroke="{T['blue_soft']}" stroke-width="1.8"/>
+      <rect x="94" y="40" width="48" height="40" rx="12" fill="{T['bg_darker']}" stroke="{T['emerald_soft']}" stroke-width="1.8"/>
+      <circle cx="52" cy="60" r="8" fill="{T['blue']}" opacity="0.7"/>
+      <circle cx="118" cy="60" r="8" fill="{T['emerald']}" opacity="0.7"/>"""),
+
+    # --- NETWORK (+4 -> 12) ---
+    ("router", "network", "Bộ định tuyến (L3 Router)", "Network Router (L3)", 160, 130, f"""
+      <rect x="14" y="34" width="132" height="68" rx="14" fill="{T['bg_dark']}" stroke="{T['blue']}" stroke-width="2.4"/>
+      <line x1="42" y1="34" x2="34" y2="12" stroke="{T['stroke_light']}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="118" y1="34" x2="126" y2="12" stroke="{T['stroke_light']}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="34" cy="12" r="4" fill="{T['emerald']}"/><circle cx="126" cy="12" r="4" fill="{T['emerald']}"/>
+      <path d="M 48 68 L 112 68 M 80 48 L 80 88" stroke="{T['blue_soft']}" stroke-width="2.4"/>
+      <circle cx="80" cy="68" r="10" fill="{T['blue']}"/>"""),
+
+    ("firewall", "network", "Tường lửa (Firewall / Packet Filter)", "Network Firewall", 160, 140, f"""
+      <rect x="12" y="12" width="136" height="116" rx="14" fill="{T['bg_dark']}" stroke="{T['rose']}" stroke-width="2.4"/>
+      <g fill="{T['rose']}" opacity="0.85">
+        <rect x="26" y="28" width="32" height="16" rx="3"/><rect x="64" y="28" width="32" height="16" rx="3"/><rect x="102" y="28" width="32" height="16" rx="3"/>
+        <rect x="40" y="50" width="34" height="16" rx="3"/><rect x="80" y="50" width="34" height="16" rx="3"/>
+        <rect x="26" y="72" width="32" height="16" rx="3"/><rect x="64" y="72" width="32" height="16" rx="3"/><rect x="102" y="72" width="32" height="16" rx="3"/>
+      </g>
+      <text x="80" y="112" text-anchor="middle" fill="{T['rose_soft']}" font-size="11" font-weight="800" font-family="ui-monospace,monospace">FIREWALL</text>"""),
+
+    ("message-queue", "network", "Hàng đợi thông điệp (Kafka / MQ)", "Message Queue / Event Bus", 180, 120, f"""
+      <rect x="10" y="14" width="160" height="92" rx="14" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="2.2"/>
+      <rect x="24" y="34" width="24" height="36" rx="5" fill="{T['amber']}"/>
+      <rect x="54" y="34" width="24" height="36" rx="5" fill="{T['amber']}"/>
+      <rect x="84" y="34" width="24" height="36" rx="5" fill="{T['emerald']}"/>
+      <rect x="114" y="34" width="24" height="36" rx="5" fill="{T['blue']}"/>
+      <path d="M 142 52 L 158 52" stroke="{T['text_light']}" stroke-width="2.6"/>
+      <text x="90" y="92" text-anchor="middle" fill="{T['amber_soft']}" font-size="10.5" font-weight="800" font-family="ui-monospace,monospace">TOPIC · QUEUE</text>"""),
+
+    ("cdn-edge", "network", "Mạng phân phối nội dung (CDN Edge)", "CDN Edge Node", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <circle cx="80" cy="64" r="36" fill="none" stroke="{T['blue']}" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <circle cx="80" cy="64" r="14" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="2"/>
+      <circle cx="44" cy="64" r="7" fill="{T['emerald']}"/><circle cx="116" cy="64" r="7" fill="{T['emerald']}"/>
+      <circle cx="80" cy="28" r="7" fill="{T['blue']}"/><circle cx="80" cy="100" r="7" fill="{T['amber']}"/>
+      <text x="80" y="68" text-anchor="middle" fill="{T['white']}" font-size="8.5" font-weight="800">CDN</text>"""),
+
+    # --- CS (+3 -> 10) ---
+    ("automata-fsm", "cs", "Máy trạng thái hữu hạn (FSM / DFA)", "Finite State Machine (DFA)", 170, 130, f"""
+      <rect x="10" y="10" width="150" height="110" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <circle cx="44" cy="62" r="16" fill="{T['bg_dark']}" stroke="{T['blue']}" stroke-width="2"/>
+      <text x="44" y="66" text-anchor="middle" fill="{T['white']}" font-size="11" font-weight="800">q0</text>
+      <circle cx="122" cy="62" r="18" fill="none" stroke="{T['emerald']}" stroke-width="2"/>
+      <circle cx="122" cy="62" r="13" fill="{T['emerald']}"/>
+      <text x="122" y="66" text-anchor="middle" fill="{T['white']}" font-size="11" font-weight="800">q1</text>
+      <path d="M 60 54 Q 83 34 104 54" fill="none" stroke="{T['text_dark']}" stroke-width="2"/>
+      <path d="M 104 70 Q 83 90 60 70" fill="none" stroke="{T['amber']}" stroke-width="2"/>
+      <text x="83" y="40" text-anchor="middle" fill="{T['text_dark']}" font-size="10" font-weight="700">1</text>
+      <text x="83" y="94" text-anchor="middle" fill="{T['amber']}" font-size="10" font-weight="700">0</text>"""),
+
+    ("heap-priority", "cs", "Cây Heap & Hàng đợi ưu tiên", "Binary Heap / Priority Queue", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <line x1="80" y1="36" x2="48" y2="74" stroke="{T['stroke_mid']}" stroke-width="2"/>
+      <line x1="80" y1="36" x2="112" y2="74" stroke="{T['stroke_mid']}" stroke-width="2"/>
+      <line x1="48" y1="74" x2="32" y2="108" stroke="{T['stroke_mid']}" stroke-width="1.8"/>
+      <line x1="48" y1="74" x2="64" y2="108" stroke="{T['stroke_mid']}" stroke-width="1.8"/>
+      <circle cx="80" cy="36" r="14" fill="{T['rose']}"/><text x="80" y="40" text-anchor="middle" fill="{T['white']}" font-size="10" font-weight="800">99</text>
+      <circle cx="48" cy="74" r="12" fill="{T['amber']}"/><text x="48" y="78" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="800">72</text>
+      <circle cx="112" cy="74" r="12" fill="{T['amber']}"/><text x="112" y="78" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="800">64</text>
+      <circle cx="32" cy="108" r="10" fill="{T['emerald']}"/><circle cx="64" cy="108" r="10" fill="{T['emerald']}"/>"""),
+
+    ("merkle-chain", "cs", "Cây Merkle & Chuỗi băm (Hash Chain)", "Merkle Tree / Hash Chain", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="2"/>
+      <rect x="52" y="22" width="56" height="22" rx="5" fill="{T['emerald']}"/><text x="80" y="37" text-anchor="middle" fill="{T['bg_darker']}" font-size="9.5" font-weight="800">ROOT</text>
+      <rect x="24" y="60" width="44" height="20" rx="4" fill="{T['blue']}"/><text x="46" y="74" text-anchor="middle" fill="{T['white']}" font-size="9" font-weight="700">H01</text>
+      <rect x="92" y="60" width="44" height="20" rx="4" fill="{T['blue']}"/><text x="114" y="74" text-anchor="middle" fill="{T['white']}" font-size="9" font-weight="700">H23</text>
+      <rect x="20" y="96" width="26" height="18" rx="4" fill="{T['bg_sub']}"/><rect x="50" y="96" width="26" height="18" rx="4" fill="{T['bg_sub']}"/>
+      <rect x="84" y="96" width="26" height="18" rx="4" fill="{T['bg_sub']}"/><rect x="114" y="96" width="26" height="18" rx="4" fill="{T['bg_sub']}"/>
+      <path d="M 46 60 L 72 44 M 114 60 L 88 44 M 33 96 L 42 80 M 63 96 L 52 80 M 97 96 L 108 80 M 127 96 L 118 80" stroke="{T['emerald_soft']}" stroke-width="1.5"/>"""),
+
+    # --- AI & DEEP LEARNING (10: neural-net moved + 9 new) ---
+    ("transformer-block", "ai", "Khối Transformer (Attention + FFN)", "Transformer Block", 170, 150, f"""
+      <rect x="10" y="10" width="150" height="130" rx="14" fill="{T['bg_dark']}" stroke="{T['violet']}" stroke-width="2.2"/>
+      <rect x="26" y="24" width="118" height="26" rx="6" fill="{T['emerald']}"/><text x="85" y="41" text-anchor="middle" fill="{T['bg_darker']}" font-size="10.5" font-weight="800">FFN + Add&amp;Norm</text>
+      <rect x="26" y="62" width="118" height="28" rx="6" fill="{T['violet']}"/><text x="85" y="80" text-anchor="middle" fill="{T['white']}" font-size="10.5" font-weight="800">Multi-Head Attn</text>
+      <rect x="26" y="102" width="118" height="22" rx="6" fill="{T['bg_sub']}" stroke="{T['blue_soft']}" stroke-width="1.4"/>
+      <text x="85" y="117" text-anchor="middle" fill="{T['blue_soft']}" font-size="9.5" font-weight="700">LayerNorm + QKV</text>
+      <path d="M 18 112 C 12 86, 12 58, 24 38" fill="none" stroke="{T['amber']}" stroke-width="2"/>"""),
+
+    ("attention-matrix", "ai", "Ma trận Chú ý (Softmax Q·Kᵀ)", "Attention Weight Matrix", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <g transform="translate(30,22)">
+        <rect x="0" y="0" width="22" height="22" rx="4" fill="{T['emerald']}"/>
+        <rect x="26" y="0" width="22" height="22" rx="4" fill="{T['metal']}"/>
+        <rect x="52" y="0" width="22" height="22" rx="4" fill="{T['metal']}"/>
+        <rect x="78" y="0" width="22" height="22" rx="4" fill="{T['metal']}"/>
+        <rect x="0" y="26" width="22" height="22" rx="4" fill="{T['emerald_soft']}"/>
+        <rect x="26" y="26" width="22" height="22" rx="4" fill="{T['emerald']}"/>
+        <rect x="52" y="26" width="22" height="22" rx="4" fill="{T['metal']}"/>
+        <rect x="78" y="26" width="22" height="22" rx="4" fill="{T['metal']}"/>
+        <rect x="0" y="52" width="22" height="22" rx="4" fill="{T['blue_soft']}"/>
+        <rect x="26" y="52" width="22" height="22" rx="4" fill="{T['emerald_soft']}"/>
+        <rect x="52" y="52" width="22" height="22" rx="4" fill="{T['emerald']}"/>
+        <rect x="78" y="52" width="22" height="22" rx="4" fill="{T['metal']}"/>
+      </g>
+      <text x="80" y="118" text-anchor="middle" fill="{T['text_dark']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">CAUSAL QKᵀ</text>"""),
+
+    ("cnn-conv", "ai", "Tích chập CNN (Kernel & Feature Map)", "CNN Convolution Kernel", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="22" y="28" width="54" height="54" rx="5" fill="{T['light_fill']}" stroke="{T['stroke_mid']}" stroke-width="1.5"/>
+      <rect x="28" y="34" width="28" height="28" rx="3" fill="rgba(37,99,235,0.22)" stroke="{T['blue']}" stroke-width="2"/>
+      <rect x="108" y="40" width="38" height="38" rx="5" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="2"/>
+      <rect x="114" y="46" width="12" height="12" rx="2" fill="{T['emerald']}"/>
+      <path d="M 56 48 L 114 52" stroke="{T['blue']}" stroke-width="1.8" stroke-dasharray="3 2"/>
+      <text x="85" y="114" text-anchor="middle" fill="{T['text_dark']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">3×3 CONV → MAP</text>"""),
+
+    ("diffusion-denoise", "ai", "Mô hình Khuếch tán (Diffusion)", "Diffusion Denoising", 180, 130, f"""
+      <rect x="10" y="10" width="160" height="110" rx="14" fill="{T['bg_dark']}" stroke="{T['violet']}" stroke-width="2.2"/>
+      <rect x="22" y="30" width="38" height="38" rx="7" fill="{T['bg_sub']}" stroke="{T['stroke_light']}" stroke-width="1.5"/>
+      <circle cx="32" cy="40" r="2" fill="{T['text_muted']}"/><circle cx="48" cy="44" r="2" fill="{T['text_muted']}"/><circle cx="38" cy="56" r="2" fill="{T['text_muted']}"/><circle cx="50" cy="58" r="2" fill="{T['text_muted']}"/>
+      <rect x="120" y="30" width="38" height="38" rx="7" fill="{T['emerald']}" stroke="{T['emerald_soft']}" stroke-width="1.6"/>
+      <circle cx="139" cy="49" r="11" fill="{T['white']}"/>
+      <path d="M 64 49 L 114 49" stroke="{T['violet_soft']}" stroke-width="2.6"/>
+      <text x="90" y="96" text-anchor="middle" fill="{T['violet_soft']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">x_T → DENOISE → x_0</text>"""),
+
+    ("rl-agent-env", "ai", "Học Tăng cường (Agent–Environment)", "RL Agent–Environment Loop", 180, 140, f"""
+      <rect x="10" y="10" width="160" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="22" y="24" width="136" height="30" rx="7" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="1.8"/>
+      <text x="90" y="43" text-anchor="middle" fill="{T['emerald_soft']}" font-size="10.5" font-weight="800">AGENT π(a|s)</text>
+      <rect x="22" y="86" width="136" height="30" rx="7" fill="{T['blue']}"/>
+      <text x="90" y="105" text-anchor="middle" fill="{T['white']}" font-size="10.5" font-weight="800">ENVIRONMENT</text>
+      <path d="M 134 54 L 134 86" stroke="{T['amber']}" stroke-width="2.4"/>
+      <path d="M 46 86 L 46 54" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <text x="148" y="74" fill="{T['amber']}" font-size="9.5" font-weight="800">a_t</text>
+      <text x="24" y="74" fill="{T['pcb']}" font-size="9.5" font-weight="800">s, r</text>"""),
+
+    ("embedding-vector", "ai", "Không gian Nhúng (Token Embeddings)", "Token Embedding Space", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <line x1="28" y1="108" x2="136" y2="108" stroke="{T['stroke_mid']}" stroke-width="1.6"/>
+      <line x1="28" y1="108" x2="28" y2="24" stroke="{T['stroke_mid']}" stroke-width="1.6"/>
+      <line x1="28" y1="108" x2="82" y2="42" stroke="{T['blue']}" stroke-width="2.4"/>
+      <line x1="28" y1="108" x2="116" y2="54" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <line x1="28" y1="108" x2="114" y2="90" stroke="{T['violet']}" stroke-width="2.4"/>
+      <circle cx="82" cy="42" r="5" fill="{T['blue']}"/><circle cx="116" cy="54" r="5" fill="{T['emerald']}"/><circle cx="114" cy="90" r="5" fill="{T['violet']}"/>"""),
+
+    ("rag-pipeline", "ai", "Hệ thống RAG (Vector DB + LLM)", "RAG Retrieval Pipeline", 190, 130, f"""
+      <rect x="8" y="10" width="174" height="110" rx="14" fill="{T['bg_dark']}" stroke="{T['emerald']}" stroke-width="2"/>
+      <rect x="18" y="34" width="42" height="44" rx="7" fill="{T['amber']}"/><text x="39" y="60" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">DOCS</text>
+      <rect x="74" y="34" width="42" height="44" rx="7" fill="{T['blue']}"/><text x="95" y="60" text-anchor="middle" fill="{T['white']}" font-size="9.5" font-weight="800">VEC</text>
+      <rect x="130" y="34" width="42" height="44" rx="7" fill="{T['emerald']}"/><text x="151" y="60" text-anchor="middle" fill="{T['bg_darker']}" font-size="10" font-weight="800">LLM</text>
+      <path d="M 60 56 L 74 56 M 116 56 L 130 56" stroke="{T['text_light']}" stroke-width="2.2"/>
+      <text x="95" y="102" text-anchor="middle" fill="{T['emerald_soft']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">RETRIEVE → GENERATE</text>"""),
+
+    ("loss-landscape", "ai", "Mặt mất mát & Điểm yên ngựa (Loss)", "Loss Landscape & Saddle", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <path d="M 22 44 C 44 106, 66 28, 86 64 C 102 96, 120 96, 138 38" fill="none" stroke="{T['blue']}" stroke-width="3"/>
+      <circle cx="48" cy="70" r="4.5" fill="{T['amber']}"/><circle cx="114" cy="86" r="5.5" fill="{T['emerald']}"/>
+      <text x="80" y="116" text-anchor="middle" fill="{T['text_dark']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">LOCAL vs GLOBAL</text>"""),
+
+    ("dropout-pruning", "ai", "Chính quy hóa & Cắt tỉa (Sparse Net)", "Dropout & Sparse Pruning", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="2"/>
+      <line x1="40" y1="42" x2="80" y2="42" stroke="{T['emerald']}" stroke-width="2.2"/>
+      <line x1="40" y1="42" x2="80" y2="96" stroke="{T['stroke_dark']}" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <line x1="40" y1="96" x2="80" y2="42" stroke="{T['stroke_dark']}" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <line x1="80" y1="42" x2="120" y2="69" stroke="{T['emerald']}" stroke-width="2.2"/>
+      <circle cx="40" cy="42" r="9" fill="{T['blue']}"/><circle cx="40" cy="96" r="9" fill="{T['bg_sub']}" stroke="{T['rose']}" stroke-width="1.8"/>
+      <circle cx="80" cy="42" r="9" fill="{T['emerald']}"/><circle cx="80" cy="96" r="9" fill="{T['bg_sub']}" stroke="{T['rose']}" stroke-width="1.8"/>
+      <circle cx="120" cy="69" r="9" fill="{T['amber']}"/>"""),
+
+    # --- CALCULUS (+4 -> 10) ---
+    ("fourier-wave", "calculus", "Biến đổi Fourier (Thời gian ↔ Tần số)", "Fourier Transform", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <path d="M 22 52 Q 36 22 50 52 T 78 52 T 106 52 T 134 52" fill="none" stroke="{T['blue']}" stroke-width="2.4"/>
+      <line x1="22" y1="108" x2="148" y2="108" stroke="{T['stroke_mid']}" stroke-width="1.5"/>
+      <rect x="38" y="84" width="12" height="24" rx="2" fill="{T['emerald']}"/>
+      <rect x="64" y="72" width="12" height="36" rx="2" fill="{T['violet']}"/>
+      <rect x="90" y="90" width="12" height="18" rx="2" fill="{T['amber']}"/>
+      <rect x="116" y="96" width="12" height="12" rx="2" fill="{T['rose']}"/>"""),
+
+    ("ode-phase-plane", "calculus", "Mặt phẳng pha ODE (Phase Portrait)", "ODE Phase Plane", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <line x1="24" y1="70" x2="136" y2="70" stroke="{T['metal_mid']}" stroke-width="1.4"/>
+      <line x1="80" y1="22" x2="80" y2="118" stroke="{T['metal_mid']}" stroke-width="1.4"/>
+      <path d="M 118 70 C 118 42, 46 36, 46 70 C 46 96, 102 98, 102 70 C 102 54, 66 54, 66 70 C 66 78, 86 78, 84 70" fill="none" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <circle cx="80" cy="70" r="4.5" fill="{T['rose']}"/>"""),
+
+    ("pde-heat-wave", "calculus", "Phương trình đạo hàm riêng (PDE Heat)", "PDE Heat / Wave Diffusion", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <path d="M 22 104 Q 80 18 138 104" fill="none" stroke="{T['rose']}" stroke-width="2.5"/>
+      <path d="M 22 104 Q 80 50 138 104" fill="none" stroke="{T['amber']}" stroke-width="2.3"/>
+      <path d="M 22 104 Q 80 78 138 104" fill="none" stroke="{T['blue']}" stroke-width="2.3"/>
+      <text x="80" y="119" text-anchor="middle" fill="{T['text_dark']}" font-size="9.5" font-weight="800" font-family="ui-monospace,monospace">u_t = α u_xx</text>"""),
+
+    ("complex-plane", "calculus", "Mặt phẳng phức & Công thức Euler", "Complex Plane (Euler)", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <line x1="24" y1="74" x2="136" y2="74" stroke="{T['stroke_mid']}" stroke-width="1.4"/>
+      <line x1="80" y1="22" x2="80" y2="122" stroke="{T['stroke_mid']}" stroke-width="1.4"/>
+      <circle cx="80" cy="74" r="36" fill="none" stroke="{T['blue']}" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <line x1="80" y1="74" x2="106" y2="48" stroke="{T['emerald']}" stroke-width="2.8"/>
+      <circle cx="106" cy="48" r="5" fill="{T['rose']}"/>
+      <text x="116" y="42" fill="{T['text_dark']}" font-size="10" font-weight="800">e^(iθ)</text>"""),
+
+    # --- MATH (+4 -> 10) ---
+    ("svd-decompose", "math", "Phân rã giá trị kỳ dị (SVD: UΣVᵀ)", "Singular Value Decomposition", 180, 130, f"""
+      <rect x="8" y="10" width="164" height="110" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="20" y="34" width="32" height="44" rx="5" fill="{T['blue']}"/><text x="36" y="60" text-anchor="middle" fill="{T['white']}" font-size="12" font-weight="800">U</text>
+      <rect x="64" y="38" width="36" height="36" rx="5" fill="{T['emerald']}"/><text x="82" y="60" text-anchor="middle" fill="{T['white']}" font-size="12" font-weight="800">Σ</text>
+      <rect x="112" y="42" width="48" height="28" rx="5" fill="{T['violet']}"/><text x="136" y="60" text-anchor="middle" fill="{T['white']}" font-size="11" font-weight="800">Vᵀ</text>
+      <text x="90" y="102" text-anchor="middle" fill="{T['text_dark']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">A = U Σ Vᵀ</text>"""),
+
+    ("inner-product", "math", "Tích vô hướng & Chiếu trực giao", "Inner Product & Projection", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <line x1="28" y1="104" x2="132" y2="104" stroke="{T['blue']}" stroke-width="2.8"/>
+      <line x1="28" y1="104" x2="96" y2="38" stroke="{T['violet']}" stroke-width="2.8"/>
+      <line x1="96" y1="38" x2="96" y2="104" stroke="{T['rose']}" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="28" y1="104" x2="96" y2="104" stroke="{T['emerald']}" stroke-width="4"/>
+      <rect x="88" y="96" width="8" height="8" fill="none" stroke="{T['text_dark']}" stroke-width="1.4"/>"""),
+
+    ("convex-hull", "math", "Tập lồi & Bao lồi (Convex Set)", "Convex Hull & Set", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <polygon points="44,36 112,28 130,78 96,112 32,94" fill="rgba(16,185,129,0.16)" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <line x1="56" y1="60" x2="104" y2="86" stroke="{T['blue']}" stroke-width="2.4"/>
+      <circle cx="56" cy="60" r="4.5" fill="{T['blue']}"/><circle cx="104" cy="86" r="4.5" fill="{T['blue']}"/>
+      <circle cx="44" cy="36" r="4" fill="{T['pcb']}"/><circle cx="112" cy="28" r="4" fill="{T['pcb']}"/><circle cx="130" cy="78" r="4" fill="{T['pcb']}"/>"""),
+
+    ("modular-clock", "math", "Số học Mô-đun (Modular Arithmetic)", "Modular Arithmetic Z_n", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['bg_dark']}" stroke="{T['amber']}" stroke-width="2.2"/>
+      <circle cx="80" cy="68" r="40" fill="{T['bg_darker']}" stroke="{T['emerald']}" stroke-width="2.2"/>
+      <circle cx="80" cy="28" r="4" fill="{T['amber']}"/><circle cx="120" cy="68" r="4" fill="{T['emerald_soft']}"/>
+      <circle cx="80" cy="108" r="4" fill="{T['emerald_soft']}"/><circle cx="40" cy="68" r="4" fill="{T['emerald_soft']}"/>
+      <line x1="80" y1="68" x2="104" y2="48" stroke="{T['amber']}" stroke-width="2.8" stroke-linecap="round"/>
+      <text x="80" y="76" text-anchor="middle" fill="{T['text_light']}" font-size="11" font-weight="800" font-family="ui-monospace,monospace">mod n</text>"""),
+
+    # --- STATS & PROBABILITY (10: bell-curve moved + 9 new) ---
+    ("bayes-update", "stats", "Cập nhật Bayes (Prior → Posterior)", "Bayesian Inference Update", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <path d="M 22 104 Q 56 46 92 104" fill="rgba(148,163,184,0.22)" stroke="{T['stroke_mid']}" stroke-width="2"/>
+      <path d="M 68 104 Q 108 26 148 104" fill="rgba(16,185,129,0.22)" stroke="{T['emerald']}" stroke-width="2.6"/>
+      <path d="M 58 64 L 96 54" stroke="{T['blue']}" stroke-width="2.2"/>
+      <text x="85" y="119" text-anchor="middle" fill="{T['text_dark']}" font-size="9.5" font-weight="800" font-family="ui-monospace,monospace">PRIOR → POSTERIOR</text>"""),
+
+    ("markov-chain", "stats", "Xích Markov (Markov Chain)", "Markov Chain Transitions", 170, 130, f"""
+      <rect x="10" y="10" width="150" height="110" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <circle cx="44" cy="66" r="16" fill="{T['blue']}"/><text x="44" y="70" text-anchor="middle" fill="{T['white']}" font-size="10.5" font-weight="800">S1</text>
+      <circle cx="126" cy="66" r="16" fill="{T['emerald']}"/><text x="126" y="70" text-anchor="middle" fill="{T['white']}" font-size="10.5" font-weight="800">S2</text>
+      <path d="M 60 56 Q 85 34 110 56" fill="none" stroke="{T['text_dark']}" stroke-width="2.2"/>
+      <path d="M 110 76 Q 85 98 60 76" fill="none" stroke="{T['amber']}" stroke-width="2.2"/>
+      <text x="85" y="42" text-anchor="middle" fill="{T['text_dark']}" font-size="9.5" font-weight="700">0.7</text>
+      <text x="85" y="100" text-anchor="middle" fill="{T['amber']}" font-size="9.5" font-weight="700">0.3</text>"""),
+
+    ("monte-carlo", "stats", "Mô phỏng Monte Carlo (Sampling)", "Monte Carlo Sampling", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="34" y="24" width="92" height="92" rx="4" fill="{T['light_fill']}" stroke="{T['stroke_mid']}" stroke-width="1.6"/>
+      <path d="M 34 24 A 92 92 0 0 1 126 116 L 34 116 Z" fill="rgba(16,185,129,0.16)" stroke="{T['emerald']}" stroke-width="2"/>
+      <circle cx="52" cy="96" r="3.5" fill="{T['emerald']}"/><circle cx="72" cy="78" r="3.5" fill="{T['emerald']}"/><circle cx="94" cy="94" r="3.5" fill="{T['emerald']}"/><circle cx="58" cy="54" r="3.5" fill="{T['emerald']}"/>
+      <circle cx="106" cy="40" r="3.5" fill="{T['rose']}"/><circle cx="116" cy="64" r="3.5" fill="{T['rose']}"/>"""),
+
+    ("gaussian-process", "stats", "Quá trình Gauss (GP & ±2σ Band)", "Gaussian Process", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <path d="M 22 76 C 46 34, 74 92, 102 48 C 120 26, 136 52, 148 56 L 148 86 C 136 82, 120 66, 102 82 C 74 114, 46 72, 22 96 Z" fill="rgba(37,99,235,0.18)"/>
+      <path d="M 22 86 C 46 53, 74 103, 102 65 C 120 46, 136 67, 148 71" fill="none" stroke="{T['blue']}" stroke-width="2.6"/>
+      <circle cx="48" cy="64" r="4.5" fill="{T['rose']}"/><circle cx="102" cy="65" r="4.5" fill="{T['rose']}"/>"""),
+
+    ("regression-fit", "stats", "Hồi quy tuyến tính (Linear Regression)", "Linear Regression Fit", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <line x1="26" y1="108" x2="136" y2="108" stroke="{T['stroke_mid']}" stroke-width="1.5"/>
+      <line x1="26" y1="108" x2="26" y2="24" stroke="{T['stroke_mid']}" stroke-width="1.5"/>
+      <line x1="32" y1="98" x2="132" y2="34" stroke="{T['emerald']}" stroke-width="2.8"/>
+      <circle cx="44" cy="84" r="4" fill="{T['blue']}"/><circle cx="64" cy="82" r="4" fill="{T['blue']}"/>
+      <circle cx="86" cy="58" r="4" fill="{T['blue']}"/><circle cx="108" cy="54" r="4" fill="{T['blue']}"/><circle cx="122" cy="36" r="4" fill="{T['blue']}"/>"""),
+
+    ("confusion-matrix", "stats", "Ma trận nhầm lẫn (Confusion Matrix)", "Confusion Matrix (TP/FP)", 160, 140, f"""
+      <rect x="10" y="10" width="140" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <rect x="26" y="24" width="50" height="42" rx="6" fill="{T['emerald']}"/><text x="51" y="49" text-anchor="middle" fill="{T['white']}" font-size="12" font-weight="800">TP</text>
+      <rect x="84" y="24" width="50" height="42" rx="6" fill="{T['rose_soft']}"/><text x="109" y="49" text-anchor="middle" fill="{T['rose']}" font-size="12" font-weight="800">FP</text>
+      <rect x="26" y="74" width="50" height="42" rx="6" fill="{T['amber_soft']}"/><text x="51" y="99" text-anchor="middle" fill="{T['amber']}" font-size="12" font-weight="800">FN</text>
+      <rect x="84" y="74" width="50" height="42" rx="6" fill="{T['blue']}"/><text x="109" y="99" text-anchor="middle" fill="{T['white']}" font-size="12" font-weight="800">TN</text>"""),
+
+    ("entropy-kl", "stats", "Entropy & Phân kỳ KL (Information)", "Entropy & KL Divergence", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <path d="M 22 102 Q 66 24 110 102" fill="rgba(37,99,235,0.18)" stroke="{T['blue']}" stroke-width="2.4"/>
+      <path d="M 58 102 Q 102 32 146 102" fill="rgba(225,29,72,0.16)" stroke="{T['rose']}" stroke-width="2.4"/>
+      <text x="85" y="119" text-anchor="middle" fill="{T['text_dark']}" font-size="10" font-weight="800" font-family="ui-monospace,monospace">D_KL(P ∥ Q)</text>"""),
+
+    ("box-plot", "stats", "Biểu đồ hộp & Tứ phân vị (IQR)", "Box Plot & Quartiles", 160, 130, f"""
+      <rect x="10" y="12" width="140" height="106" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <line x1="26" y1="65" x2="134" y2="65" stroke="{T['stroke_mid']}" stroke-width="2"/>
+      <line x1="26" y1="50" x2="26" y2="80" stroke="{T['stroke_dark']}" stroke-width="2.4"/>
+      <line x1="134" y1="50" x2="134" y2="80" stroke="{T['stroke_dark']}" stroke-width="2.4"/>
+      <rect x="52" y="42" width="56" height="46" rx="6" fill="rgba(16,185,129,0.22)" stroke="{T['emerald']}" stroke-width="2.4"/>
+      <line x1="76" y1="42" x2="76" y2="88" stroke="{T['rose']}" stroke-width="3"/>
+      <text x="80" y="106" text-anchor="middle" fill="{T['text_dark']}" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">Q1 · MED · Q3</text>"""),
+
+    ("hypothesis-test", "stats", "Kiểm định giả thuyết & p-value", "Hypothesis Test (p-value)", 170, 140, f"""
+      <rect x="10" y="10" width="150" height="120" rx="14" fill="{T['white']}" stroke="{T['metal_mid']}" stroke-width="2"/>
+      <path d="M 22 102 C 48 102, 60 28, 85 28 C 110 28, 122 102, 148 102" fill="rgba(148,163,184,0.16)" stroke="{T['bg_dark']}" stroke-width="2.2"/>
+      <path d="M 118 76 C 126 94, 134 102, 148 102 L 118 102 Z" fill="rgba(225,29,72,0.45)"/>
+      <line x1="118" y1="36" x2="118" y2="102" stroke="{T['rose']}" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="128" y="64" fill="{T['rose']}" font-size="9.5" font-weight="800">α</text>
+      <text x="85" y="119" text-anchor="middle" fill="{T['text_dark']}" font-size="9.5" font-weight="800" font-family="ui-monospace,monospace">p &lt; 0.05</text>"""),
+
 ]
 
 
@@ -576,7 +1073,7 @@ def build():
     # 2. Browser helper blocks.js (also exports HWBlocks alias)
     js_str = f"""/* Shared IT & Mathematics SVG Block Library (window.CourseBlocks / window.HWBlocks)
  * Drop any standardized flat-vector SVG block into an <svg> stage or /explore/ scene.
- * Auto-generated by scripts/build_blocks.py ({len(catalog)} blocks across 8 domains).
+ * Auto-generated by scripts/build_blocks.py ({len(catalog)} blocks across 10 domains).
  */
 window.CourseBlocks = window.HWBlocks = (function () {{
   const NS = "http://www.w3.org/2000/svg";
@@ -762,7 +1259,11 @@ window.CourseBlocks = window.HWBlocks = (function () {{
 </body>
 </html>
 """
-    (OUT / "index.html").write_text(html_str, encoding="utf-8")
+    # Keep curated public/blocks/index.html (grouped catalog + Skills + Style Define)
+    # Sync fallback copy for Style Manager
+    sm_fb = ROOT / "style-manager" / "blocks-fallback.js"
+    if sm_fb.parent.exists():
+        sm_fb.write_text(js_str, encoding="utf-8")
 
     # 4. Usage guide README.md
     by_cat = {}
@@ -774,9 +1275,11 @@ window.CourseBlocks = window.HWBlocks = (function () {{
         ("system", "Bo mạch & Hệ thống (System)"),
         ("peripheral", "Ngoại vi (Peripherals I/O)"),
         ("network", "Mạng, Cloud & Phân tán (Network & Cloud)"),
-        ("cs", "Khoa học Máy tính, AI & Bảo mật (CS, AI & Security)"),
-        ("calculus", "Giải tích & Phân tích (Calculus & Analysis)"),
-        ("math", "Đại số, Xác suất, Tô-pô & Tối ưu (Algebra & Math)"),
+        ("cs", "Khoa học Máy tính & Bảo mật (CS & Security)"),
+        ("ai", "Trí tuệ Nhân tạo & Học sâu (AI & Deep Learning)"),
+        ("calculus", "Giải tích & Phương trình Vi phân (Calculus & ODE/PDE)"),
+        ("math", "Đại số, Tô-pô & Tối ưu (Algebra, Topology & Opt)"),
+        ("stats", "Xác suất, Thống kê & Bayes (Probability & Statistics)"),
     ]
     rows = "\n".join(f"| **{label}** | {', '.join(by_cat.get(cid, []))} |" for cid, label in cat_labels)
 
@@ -789,9 +1292,9 @@ Bộ **{len(catalog)} block SVG phẳng sáng** thống nhất phong cách *Insi
 - `svg/<id>.svg` — {len(catalog)} file SVG độc lập, nhẹ (< 2 KB/file), sắc nét ở mọi độ phóng đại.
 - `sprites.svg` — Sprite sheet hợp nhất chứa toàn bộ `<symbol id="blk-<id>">`.
 - `blocks.js` — Helper JS `window.CourseBlocks.place(svg, id, x, y, w, h, opts)` (có alias `window.HWBlocks`) để ghép nhanh block vào bất kỳ canvas SVG hay trang `/explore/` nào.
-- `index.html` — Trang catalog tương tác cho phép tìm kiếm, lọc theo 8 lĩnh vực và copy nhanh snippet (`<img>`, `<use>`, `JS`).
+- `index.html` — Trang catalog tương tác cho phép tìm kiếm, lọc theo 10 lĩnh vực và copy nhanh snippet (`<img>`, `<use>`, `JS`).
 
-## Danh mục {len(catalog)} blocks theo 8 lĩnh vực
+## Danh mục {len(catalog)} blocks theo 10 lĩnh vực
 
 | Lĩnh vực | Danh sách ID |
 |---|---|
@@ -826,7 +1329,7 @@ python3 scripts/build_blocks.py
 ```
 """
     (OUT / "README.md").write_text(readme, encoding="utf-8")
-    print(f"Generated {len(catalog)} SVG blocks across 8 domains in {OUT}")
+    print(f"Generated {len(catalog)} SVG blocks across 10 domains in {OUT}")
 
 
 if __name__ == "__main__":
