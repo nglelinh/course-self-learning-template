@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Khám phá Khóa học — Course Explorer</title>
-  <meta name="description" content="Khung Khám phá Tương tác hai khung song ngữ Việt-Anh sử dụng thư viện Block SVG dùng chung cho hệ sinh thái khóa học tự học.">
+  <meta name="description" content="Khung Khám phá Tương tác hai khung song ngữ Việt-Anh sử dụng thư viện Block SVG dùng chung và hiển thị công thức toán KaTeX.">
   <link rel="icon" type="image/svg+xml" href="../public/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="explore.css">
 </head>
 <body>
@@ -59,6 +60,8 @@
     <div id="ov-tree" class="ov-tree"></div>
   </dialog>
 
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script src="../public/blocks/blocks.js"></script>
   <script src="explore-engine.js"></script>
   <script src="data.js"></script>
