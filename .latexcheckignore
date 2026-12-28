@@ -1,0 +1,2 @@
+# style-manager renders $...$ with KaTeX auto-render (delimiters in style-manager/app.js), not MathJax.
+style-manager
