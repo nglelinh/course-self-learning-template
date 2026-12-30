@@ -311,7 +311,7 @@
     <div class="controls">
       <input id="q" type="search" placeholder="Tìm block, skill hoặc style define..." autocomplete="off">
       <button id="btn-view" type="button" title="Đổi giữa xem theo nhóm và lưới phẳng">☰ Xem theo nhóm</button>
-      <a class="btn" href="#sec-skills">Skills (7)</a>
+      <a class="btn" href="#sec-skills">Skills (8)</a>
       <a class="btn" href="#sec-styles">Style Define</a>
       <a class="btn" href="../../style-manager/index.html">Style Manager ↗</a>
       <button id="btn-theme" type="button">☾ Tối</button>
@@ -322,11 +322,11 @@
     <section class="hero">
       <div>
         <h1>Block Assets, Skills &amp; Style Definitions</h1>
-        <p>Trang tổng hợp tập trung của <code>course-self-learning-template</code>: <strong>110 Block SVG</strong> chia theo 10 nhóm entity, <strong>7 Skill</strong> đã thu thập &amp; sử dụng, và toàn bộ <strong>Style Define</strong> chuẩn.</p>
+        <p>Trang tổng hợp tập trung của <code>course-self-learning-template</code>: <strong>110 Block SVG</strong> chia theo 10 nhóm entity, <strong>8 Skill</strong> đã thu thập &amp; sử dụng, và toàn bộ <strong>Style Define</strong> chuẩn.</p>
       </div>
       <div class="top-jump">
         <a class="btn" href="#catalog-root">🧩 110 Blocks</a>
-        <a class="btn" href="#sec-skills">🛠️ 7 Skills</a>
+        <a class="btn" href="#sec-skills">🛠️ 8 Skills</a>
         <a class="btn" href="#sec-styles">🎨 Style Define</a>
       </div>
     </section>
@@ -338,7 +338,7 @@
     <section id="sec-skills" class="major-section">
       <div class="major-head">
         <h2>🛠️ Các Skill đã thu thập &amp; sử dụng</h2>
-        <span class="group-badge">7 skills</span>
+        <span class="group-badge">8 skills</span>
         <p>Danh sách các bộ quy trình (skills) đang dùng chung để xây dựng bài giảng, sơ đồ kỹ thuật, video Manim, trang Explorer và khóa học Piano.</p>
       </div>
       <div id="skills-grid" class="skills-grid"></div>
@@ -348,7 +348,7 @@
     <section id="sec-styles" class="major-section">
       <div class="major-head">
         <h2>🎨 Style Define chuẩn (Design Tokens &amp; Pedagocial Boxes)</h2>
-        <span class="group-badge">course-theme.css · content-boxes.css · hardware-diagram-svg</span>
+        <span class="group-badge">course-theme.css · content-boxes.css · hardware-diagram-svg · math-studio-video</span>
         <p>Bấm vào bất kỳ ô màu hoặc nút <strong>Copy</strong> nào để sao chép biến CSS / mã Markdown chuẩn.</p>
       </div>
 
@@ -363,6 +363,9 @@
 
       <div class="group-head"><h3>4. 4 Khối học thuật &amp; 8 Hộp sư phạm (<code>content-boxes.css</code>)</h3></div>
       <div id="boxes-grid" class="boxes-grid"></div>
+
+      <div class="group-head"><h3>5. Style Define 3 Studio Video Toán học (<code>math-studio-video</code>)</h3></div>
+      <div id="video-studio-swatches" class="swatch-grid"></div>
     </section>
   </main>
 
@@ -390,6 +393,7 @@
       { name: "course-manim-reel", cat: "Video / Manim", desc: "Tạo video dọc 9:16 (1080×1920 MP4) Manim phong cách 3D-neon, chuyển động dẫn dắt, chữ tiếng Việt và nhạc nền dịu nhẹ nhúng vào từng bài học.", tags: ["9:16 MP4", "3D-Neon", "Manim", "Ambient"] },
       { name: "course-manim-voice", cat: "Video / Audio", desc: "Tạo reel Manim kết hợp lồng tiếng tự nhiên Việt/Anh bằng Gemini TTS (vo_gemini.py), đồng bộ timeline chính xác, loudnorm và ducked music bed.", tags: ["Gemini TTS", "Timeline Sync", "loudnorm", "AAC"] },
       { name: "living-textbook-video", cat: "Video / Textbook", desc: "Tạo video giải thích ngắn kiểu 'Living Math Textbook' (15–30s): nền giấy ấm, chữ LaTeX Computer Modern, zoom macro công thức sang hình học động.", tags: ["Warm Paper", "LaTeX Macro", "16:9 / 9:16"] },
+      { name: "math-studio-video", cat: "Video / 3D Studio", desc: "Ba bộ dựng video Toán học Manim cao cấp: Editorial Light-Studio 3D (nền studio trắng ngà), Obsidian Reflective 3D (nền đen tuyệt đối #000, sàn gương, đỉnh vàng kim, rãnh âm đỏ thẫm, lát cắt 2D) và Engineering Blueprint (#0F2B4C khung bản vẽ kỹ thuật, trường vectơ & hộp công thức).", tags: ["Light-Studio 3D", "Obsidian 3D", "Blueprint", "2D Slice"] },
       { name: "piano-lesson-video", cat: "Music / Education", desc: "Tạo video học Piano 16:9 Full HD chia đôi màn hình (bản nhạc + quả bóng nảy 3D trên, phím đàn 61 phím dưới), audio stereo 48 kHz và PDF in.", tags: ["Split-screen", "61 keys", "48 kHz", "LilyPond"] }
     ];
 
@@ -403,6 +407,21 @@
       { name: "Academic Accent", token: "--course-accent", val: "#2c5282" },
       { name: "Accent Hover", token: "--course-accent-hover", val: "#1a365d" },
       { name: "Sidebar Charcoal", token: "--course-sidebar-bg", val: "#202020" }
+    ];
+
+    const VIDEO_STUDIO_SWATCHES = [
+      { name: "Light-Studio Canvas", token: "light3d-bg", val: "#F8F7F4" },
+      { name: "Light-Studio Cobalt", token: "light3d-cobalt", val: "#2B6CB0" },
+      { name: "Light-Studio Teal", token: "light3d-teal", val: "#0D9488" },
+      { name: "Light-Studio Gold", token: "light3d-gold", val: "#C59B27" },
+      { name: "Obsidian Pitch Black", token: "obsidian-bg", val: "#000000" },
+      { name: "Obsidian Sapphire", token: "obsidian-sapphire", val: "#3E78C9" },
+      { name: "Obsidian Molten Gold", token: "obsidian-gold", val: "#D4A843" },
+      { name: "Obsidian Crimson Trench", token: "obsidian-crimson", val: "#E45648" },
+      { name: "Blueprint Cyanotype", token: "blueprint-bg", val: "#0F2B4C" },
+      { name: "Blueprint Deep Plate", token: "blueprint-deep", val: "#091C33" },
+      { name: "Blueprint Electric Cyan", token: "blueprint-cyan", val: "#63D2FF" },
+      { name: "Blueprint Amber Highlight", token: "blueprint-amber", val: "#FFB84D" }
     ];
 
     const SVG_SWATCHES = [
@@ -555,6 +574,7 @@
       };
       renderSwatches("theme-swatches", THEME_SWATCHES);
       renderSwatches("svg-swatches", SVG_SWATCHES);
+      renderSwatches("video-studio-swatches", VIDEO_STUDIO_SWATCHES);
 
       const tg = document.getElementById("typo-grid");
       tg.innerHTML = "";
